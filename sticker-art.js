@@ -86,6 +86,32 @@ window.StickerArt = (() => {
     "starry-garden": ["night", "#62658f", "#e7d9a6"]
   };
 
+  const plantIds = new Set([
+    "pink-rose", "bellflower", "lavender", "daisy", "tulip",
+    "forget-me-not", "bluebell", "sunflower", "clover", "poppy",
+    "fairy-mushroom", "glow-mushroom", "potted-plant", "magic-seed"
+  ]);
+  const critterIds = new Set([
+    "bunny", "bee", "butterfly", "ladybug", "hedgehog", "fox",
+    "deer", "frog", "mouse", "squirrel", "snail", "bird",
+    "raccoon", "bear", "moth"
+  ]);
+  const accessoryIds = new Set([
+    "hair-bow", "flower-crown", "pretty-dress", "cardigan", "bonnet",
+    "little-shoes", "handbag", "ribbon", "necklace", "earrings",
+    "pocket-watch", "tiny-clock", "key", "locket", "friendship-bracelet"
+  ]);
+  const treasureIds = new Set([
+    "crystal", "gemstone", "pearl", "seashell", "feather", "acorn",
+    "tiny-bottle", "glass-marble", "little-bell", "star-charm",
+    "fairy-dust-jar", "pressed-flower", "antique-key"
+  ]);
+  const sceneryIds = new Set([
+    "lavender-meadow", "mushroom-forest", "butterfly-garden", "moonlit-pond",
+    "flower-cottage", "enchanted-greenhouse", "cherry-grove", "fairy-village",
+    "crystal-cave", "autumn-woodland", "snowy-garden", "starry-garden"
+  ]);
+
   function rect(ctx, x, y, w, h, color) {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
@@ -358,6 +384,553 @@ window.StickerArt = (() => {
     }
   }
 
+  function blocks(ctx, color, shapes) {
+    shapes.forEach(([x, y, w, h]) => rect(ctx, x, y, w, h, color));
+  }
+
+  function flowerPixel(ctx, x, y, petal, center, size = 4) {
+    blocks(ctx, petal, [
+      [x, y - size, size, size],
+      [x - size, y, size, size],
+      [x + size, y, size, size],
+      [x, y + size, size, size]
+    ]);
+    rect(ctx, x, y, size, size, center);
+  }
+
+  function drawPlantSticker(ctx, id, color, leaf) {
+    switch (id) {
+      case "pink-rose":
+        blocks(ctx, leaf, [[30, 30, 4, 29], [18, 45, 14, 5], [34, 39, 13, 5]]);
+        blocks(ctx, color, [[24, 15, 16, 8], [19, 20, 26, 8], [23, 27, 18, 8], [27, 31, 10, 5]]);
+        blocks(ctx, "#d56f98", [[29, 21, 8, 4], [23, 24, 6, 4], [35, 25, 6, 4]]);
+        break;
+      case "bellflower":
+        blocks(ctx, leaf, [[14, 13, 4, 35], [29, 9, 4, 36], [44, 16, 4, 32], [15, 30, 14, 4], [33, 25, 12, 4]]);
+        blocks(ctx, color, [[10, 42, 12, 7], [12, 48, 8, 5], [25, 39, 13, 7], [28, 45, 8, 6], [41, 43, 13, 7], [44, 49, 8, 5]]);
+        blocks(ctx, "#d9c5ed", [[14, 43, 4, 3], [29, 40, 4, 3], [45, 44, 4, 3]]);
+        break;
+      case "lavender":
+        blocks(ctx, leaf, [[17, 30, 4, 30], [30, 22, 4, 38], [43, 28, 4, 32], [18, 44, 12, 4], [34, 39, 12, 4], [21, 51, 10, 4], [36, 48, 10, 4]]);
+        blocks(ctx, color, [[14, 15, 6, 7], [21, 11, 6, 7], [15, 23, 6, 7], [27, 8, 6, 7], [34, 12, 6, 7], [28, 20, 6, 7], [41, 15, 6, 7], [48, 19, 6, 7], [42, 23, 6, 7]]);
+        break;
+      case "daisy":
+        blocks(ctx, leaf, [[30, 31, 4, 29], [18, 46, 14, 5], [34, 39, 12, 5]]);
+        flowerPixel(ctx, 32, 23, "#fff8e6", "#e9bf60", 5);
+        blocks(ctx, "#fff8e6", [[22, 17, 7, 5], [35, 12, 6, 6], [39, 23, 6, 6], [22, 28, 7, 5]]);
+        rect(ctx, 31, 22, 4, 4, "#f5d477");
+        break;
+      case "tulip":
+        blocks(ctx, leaf, [[30, 27, 4, 34], [17, 43, 14, 5], [34, 38, 13, 5]]);
+        blocks(ctx, color, [[20, 17, 7, 14], [25, 11, 8, 20], [32, 15, 8, 16], [39, 19, 7, 12], [25, 28, 15, 5]]);
+        rect(ctx, 30, 18, 4, 10, "#ffd9dc");
+        break;
+      case "forget-me-not":
+        blocks(ctx, leaf, [[30, 26, 4, 34], [19, 38, 13, 4], [33, 46, 13, 4], [22, 53, 12, 4]]);
+        flowerPixel(ctx, 18, 18, color, "#f4d36f", 3);
+        flowerPixel(ctx, 34, 13, "#a9c9f0", "#f4d36f", 3);
+        flowerPixel(ctx, 47, 21, color, "#f4d36f", 3);
+        flowerPixel(ctx, 24, 31, "#a9c9f0", "#f4d36f", 3);
+        flowerPixel(ctx, 43, 35, color, "#f4d36f", 3);
+        break;
+      case "bluebell":
+        blocks(ctx, leaf, [[13, 13, 4, 27], [28, 10, 4, 26], [43, 17, 4, 24], [16, 31, 12, 4], [32, 29, 12, 4]]);
+        blocks(ctx, color, [[8, 36, 12, 7], [10, 42, 8, 5], [23, 33, 12, 7], [25, 39, 8, 5], [38, 37, 12, 7], [40, 43, 8, 5]]);
+        blocks(ctx, "#c8d8f1", [[12, 37, 3, 3], [27, 34, 3, 3], [42, 38, 3, 3]]);
+        break;
+      case "sunflower":
+        blocks(ctx, leaf, [[30, 30, 4, 31], [18, 44, 14, 6], [34, 39, 14, 6]]);
+        blocks(ctx, color, [[29, 9, 7, 12], [29, 39, 7, 12], [12, 24, 12, 7], [42, 24, 12, 7], [18, 14, 9, 8], [39, 14, 9, 8], [18, 34, 9, 8], [39, 34, 9, 8]]);
+        blocks(ctx, "#9a684b", [[25, 21, 15, 15], [28, 18, 9, 4]]);
+        blocks(ctx, "#e6a84c", [[28, 24, 4, 4], [34, 29, 4, 4], [25, 31, 4, 4]]);
+        break;
+      case "clover":
+        blocks(ctx, leaf, [[30, 30, 4, 31], [22, 49, 12, 4]]);
+        blocks(ctx, color, [[17, 14, 11, 11], [30, 14, 11, 11], [17, 27, 11, 11], [30, 27, 11, 11], [23, 19, 12, 12], [29, 34, 5, 15]]);
+        blocks(ctx, "#b8d995", [[20, 17, 4, 4], [33, 17, 4, 4]]);
+        break;
+      case "poppy":
+        blocks(ctx, leaf, [[19, 29, 4, 31], [20, 42, 14, 4], [23, 22, 12, 4], [34, 21, 4, 23], [35, 37, 13, 4]]);
+        blocks(ctx, color, [[12, 12, 12, 12], [20, 8, 12, 12], [30, 10, 12, 12], [38, 15, 10, 11], [18, 20, 22, 8]]);
+        blocks(ctx, "#5e4d59", [[26, 17, 8, 6], [29, 14, 3, 3]]);
+        break;
+      case "fairy-mushroom":
+        blocks(ctx, "#f4e5ca", [[27, 32, 13, 23], [23, 49, 21, 6]]);
+        blocks(ctx, color, [[14, 27, 11, 7], [19, 20, 27, 9], [25, 15, 17, 8], [31, 12, 8, 6], [10, 30, 6, 5], [48, 27, 7, 5]]);
+        blocks(ctx, "#fff6df", [[21, 24, 5, 5], [35, 20, 5, 5], [44, 28, 4, 4]]);
+        break;
+      case "glow-mushroom":
+        blocks(ctx, "#e5d8bd", [[28, 35, 11, 20], [24, 50, 20, 5]]);
+        blocks(ctx, color, [[17, 30, 8, 7], [22, 24, 25, 9], [28, 18, 14, 8], [33, 14, 5, 6], [12, 32, 6, 4], [49, 29, 6, 5]]);
+        blocks(ctx, "#d9f3ff", [[24, 27, 4, 4], [37, 22, 4, 4], [44, 30, 4, 4], [32, 37, 4, 4]]);
+        break;
+      case "potted-plant":
+        blocks(ctx, leaf, [[30, 24, 4, 21], [17, 24, 14, 5], [33, 18, 14, 5], [20, 15, 10, 5], [36, 11, 10, 5]]);
+        blocks(ctx, "#b97579", [[17, 43, 30, 5], [21, 48, 22, 12], [24, 60, 16, 4]]);
+        blocks(ctx, color, [[19, 46, 26, 5]]);
+        rect(ctx, 25, 51, 4, 4, "#f6d8c2");
+        break;
+      case "magic-seed":
+        blocks(ctx, "#9a704e", [[27, 37, 12, 13], [31, 33, 8, 5]]);
+        blocks(ctx, leaf, [[31, 22, 4, 13], [21, 24, 12, 5], [34, 18, 13, 5], [20, 29, 9, 4]]);
+        blocks(ctx, color, [[28, 38, 8, 9], [31, 35, 5, 4]]);
+        rect(ctx, 31, 41, 3, 3, "#f4e0b7");
+        break;
+      default:
+        throw new Error(`Missing plant artwork for ${id}`);
+    }
+  }
+
+  function drawCritterSticker(ctx, id, color, detail) {
+    switch (id) {
+      case "bunny":
+        blocks(ctx, color, [[19, 9, 8, 23], [37, 6, 8, 26], [20, 28, 28, 19], [23, 43, 22, 12], [17, 52, 13, 6], [39, 52, 13, 6]]);
+        blocks(ctx, detail, [[21, 13, 4, 14], [39, 11, 4, 17], [26, 38, 16, 10], [44, 48, 7, 7]]);
+        blocks(ctx, "#554650", [[26, 34, 3, 4], [39, 34, 3, 4]]);
+        rect(ctx, 33, 40, 4, 3, "#d88791");
+        break;
+      case "bee":
+        blocks(ctx, "#f6e8df", [[18, 18, 12, 11], [36, 16, 12, 11]]);
+        blocks(ctx, color, [[20, 27, 29, 19], [25, 22, 19, 7]]);
+        blocks(ctx, "#55484a", [[25, 28, 5, 18], [36, 27, 5, 19], [45, 29, 4, 13]]);
+        blocks(ctx, "#493f46", [[31, 20, 3, 8], [39, 20, 3, 8], [48, 30, 5, 3]]);
+        blocks(ctx, "#fff1bd", [[18, 16, 5, 4], [47, 18, 5, 4]]);
+        break;
+      case "butterfly":
+        blocks(ctx, color, [[8, 15, 17, 17], [9, 34, 15, 15], [39, 15, 17, 17], [40, 34, 15, 15], [29, 17, 7, 31]]);
+        blocks(ctx, detail, [[13, 19, 7, 7], [43, 19, 7, 7], [13, 37, 6, 6], [44, 37, 6, 6], [31, 20, 3, 25]]);
+        blocks(ctx, "#786184", [[29, 12, 3, 8], [34, 12, 3, 8]]);
+        break;
+      case "ladybug":
+        blocks(ctx, "#383a42", [[27, 18, 14, 8], [19, 26, 29, 22], [15, 32, 5, 12], [48, 32, 5, 12], [23, 46, 5, 7], [40, 46, 5, 7]]);
+        blocks(ctx, color, [[21, 24, 25, 24], [25, 20, 17, 6]]);
+        blocks(ctx, "#282c35", [[31, 25, 4, 23], [23, 30, 5, 5], [40, 34, 5, 5], [25, 41, 5, 4], [40, 27, 4, 4]]);
+        rect(ctx, 22, 27, 4, 4, "#f3b4b1");
+        break;
+      case "hedgehog":
+        blocks(ctx, detail, [[13, 24, 6, 12], [18, 17, 6, 15], [25, 14, 6, 14], [32, 13, 6, 14], [39, 17, 6, 14], [46, 24, 6, 12]]);
+        blocks(ctx, color, [[15, 31, 36, 20], [20, 27, 25, 9], [44, 35, 12, 10]]);
+        blocks(ctx, "#f3d9bd", [[44, 38, 12, 8], [49, 36, 8, 6]]);
+        blocks(ctx, "#443e43", [[50, 38, 3, 3], [44, 34, 3, 3]]);
+        break;
+      case "fox":
+        blocks(ctx, color, [[15, 23, 9, 17], [20, 12, 7, 18], [39, 12, 7, 18], [40, 23, 10, 17], [21, 30, 27, 20], [24, 45, 22, 10], [45, 43, 12, 9]]);
+        blocks(ctx, detail, [[17, 16, 4, 12], [42, 16, 4, 12], [25, 37, 9, 11], [36, 37, 9, 11], [46, 38, 11, 7]]);
+        blocks(ctx, "#4c4145", [[26, 32, 3, 4], [39, 32, 3, 4], [32, 42, 5, 4]]);
+        blocks(ctx, "#fff0d6", [[27, 40, 7, 6], [36, 40, 7, 6]]);
+        break;
+      case "deer":
+        blocks(ctx, color, [[15, 30, 29, 18], [29, 20, 18, 18], [39, 21, 8, 14], [19, 46, 5, 12], [38, 45, 5, 13]]);
+        blocks(ctx, detail, [[30, 11, 4, 12], [40, 10, 4, 12], [26, 8, 5, 7], [33, 15, 6, 5], [39, 7, 5, 7], [45, 14, 6, 5]]);
+        blocks(ctx, "#f2dfc4", [[26, 31, 4, 4], [34, 36, 4, 4], [22, 40, 4, 4], [39, 28, 4, 4], [45, 27, 5, 5]]);
+        rect(ctx, 47, 31, 4, 4, "#554650");
+        break;
+      case "frog":
+        blocks(ctx, color, [[14, 31, 36, 19], [19, 22, 11, 14], [36, 21, 12, 14], [10, 46, 12, 9], [44, 46, 12, 9]]);
+        blocks(ctx, "#b6d995", [[20, 23, 9, 9], [37, 22, 9, 9], [18, 49, 8, 5], [40, 49, 8, 5]]);
+        blocks(ctx, "#425048", [[23, 26, 4, 5], [40, 25, 4, 5]]);
+        blocks(ctx, "#4c7554", [[24, 39, 16, 3], [27, 42, 10, 3]]);
+        break;
+      case "mouse":
+        blocks(ctx, color, [[14, 20, 16, 16], [36, 18, 16, 17], [22, 27, 28, 22], [28, 46, 18, 9]]);
+        blocks(ctx, detail, [[18, 23, 8, 8], [40, 22, 8, 8], [29, 34, 13, 10], [48, 40, 7, 3], [54, 43, 7, 3]]);
+        blocks(ctx, "#55464d", [[29, 33, 3, 3], [40, 33, 3, 3], [35, 39, 4, 3]]);
+        blocks(ctx, "#c88992", [[8, 47, 5, 5], [11, 49, 5, 5], [16, 50, 5, 4]]);
+        break;
+      case "squirrel":
+        blocks(ctx, color, [[16, 28, 24, 25], [21, 19, 19, 18], [22, 13, 6, 10], [34, 13, 6, 10], [37, 34, 18, 9], [43, 22, 12, 13], [50, 20, 8, 17]]);
+        blocks(ctx, detail, [[45, 23, 7, 8], [49, 27, 5, 8], [28, 37, 8, 11], [18, 49, 10, 6]]);
+        blocks(ctx, "#654b42", [[26, 29, 3, 3], [36, 29, 3, 3]]);
+        blocks(ctx, "#a9794f", [[46, 11, 8, 10], [44, 9, 12, 4], [47, 7, 6, 4]]);
+        break;
+      case "snail":
+        blocks(ctx, color, [[10, 43, 43, 10], [39, 34, 11, 14], [44, 24, 3, 12], [51, 24, 3, 12]]);
+        blocks(ctx, detail, [[18, 23, 25, 25], [22, 18, 17, 8], [24, 28, 14, 14], [29, 32, 9, 7]]);
+        blocks(ctx, "#f4dcaf", [[31, 29, 6, 4], [26, 38, 5, 4]]);
+        blocks(ctx, "#4d454a", [[43, 28, 3, 3], [50, 28, 3, 3]]);
+        break;
+      case "bird":
+        blocks(ctx, color, [[17, 28, 27, 20], [29, 18, 17, 17], [22, 23, 11, 10], [26, 46, 4, 9], [37, 46, 4, 9]]);
+        blocks(ctx, detail, [[23, 32, 17, 12], [43, 29, 9, 5], [12, 31, 8, 13]]);
+        blocks(ctx, "#4f4546", [[34, 25, 3, 3]]);
+        blocks(ctx, "#d9ac64", [[47, 31, 9, 4], [51, 34, 5, 3], [25, 53, 11, 3], [36, 53, 11, 3]]);
+        break;
+      case "raccoon":
+        blocks(ctx, color, [[17, 28, 31, 23], [20, 18, 8, 13], [38, 18, 8, 13], [43, 43, 14, 7], [52, 40, 7, 8], [50, 50, 8, 6]]);
+        blocks(ctx, detail, [[19, 31, 27, 8], [44, 44, 8, 5], [51, 41, 6, 4], [52, 51, 5, 3]]);
+        blocks(ctx, "#413d45", [[24, 33, 7, 5], [35, 33, 7, 5], [27, 29, 3, 3], [38, 29, 3, 3]]);
+        blocks(ctx, "#efe0cf", [[27, 34, 3, 3], [37, 34, 3, 3]]);
+        break;
+      case "bear":
+        blocks(ctx, color, [[16, 29, 32, 24], [20, 18, 10, 13], [36, 18, 10, 13], [20, 46, 8, 10], [38, 46, 8, 10]]);
+        blocks(ctx, detail, [[23, 23, 5, 6], [38, 23, 5, 6], [24, 36, 16, 13], [17, 37, 6, 11], [43, 37, 6, 11]]);
+        blocks(ctx, "#51464a", [[25, 31, 3, 4], [38, 31, 3, 4], [31, 37, 5, 4]]);
+        break;
+      case "moth":
+        blocks(ctx, color, [[7, 21, 19, 18], [10, 39, 15, 12], [38, 21, 19, 18], [39, 39, 15, 12], [28, 24, 8, 26]]);
+        blocks(ctx, detail, [[12, 25, 8, 8], [43, 25, 8, 8], [14, 42, 7, 5], [43, 42, 7, 5], [30, 28, 4, 17]]);
+        blocks(ctx, "#554b63", [[29, 18, 3, 8], [34, 18, 3, 8], [25, 15, 5, 4], [36, 15, 5, 4]]);
+        break;
+      default:
+        throw new Error(`Missing critter artwork for ${id}`);
+    }
+  }
+
+  function drawAccessorySticker(ctx, id, color, detail) {
+    switch (id) {
+      case "hair-bow":
+        blocks(ctx, color, [[10, 22, 14, 14], [14, 16, 11, 7], [39, 22, 14, 14], [39, 16, 11, 7], [23, 24, 18, 12], [20, 35, 10, 18], [34, 35, 10, 18]]);
+        blocks(ctx, detail, [[14, 23, 7, 7], [42, 23, 7, 7], [29, 26, 6, 8]]);
+        break;
+      case "flower-crown":
+        blocks(ctx, detail, [[12, 31, 5, 15], [17, 43, 7, 5], [23, 48, 9, 4], [32, 49, 9, 4], [41, 45, 8, 4], [48, 36, 5, 12], [15, 27, 5, 8], [23, 21, 5, 8], [32, 18, 5, 8], [41, 22, 5, 8], [48, 28, 5, 8]]);
+        flowerPixel(ctx, 17, 29, color, "#f2cd72", 3);
+        flowerPixel(ctx, 25, 23, "#f0c2d4", "#e7bb67", 3);
+        flowerPixel(ctx, 34, 20, color, "#f2cd72", 3);
+        flowerPixel(ctx, 43, 24, "#f0c2d4", "#e7bb67", 3);
+        flowerPixel(ctx, 50, 30, color, "#f2cd72", 3);
+        break;
+      case "pretty-dress":
+        blocks(ctx, color, [[25, 12, 8, 9], [32, 12, 8, 9], [19, 20, 25, 9], [22, 27, 19, 8], [15, 34, 34, 6], [12, 40, 40, 8], [17, 48, 31, 6]]);
+        blocks(ctx, detail, [[29, 16, 7, 5], [27, 28, 11, 4], [21, 40, 4, 8], [31, 40, 4, 8], [41, 40, 4, 8]]);
+        blocks(ctx, "#c47e9e", [[14, 47, 36, 4], [27, 23, 12, 4]]);
+        break;
+      case "cardigan":
+        blocks(ctx, color, [[18, 18, 12, 11], [34, 18, 12, 11], [15, 27, 12, 25], [37, 27, 12, 25], [26, 27, 12, 25], [11, 27, 8, 20], [45, 27, 8, 20]]);
+        blocks(ctx, detail, [[27, 29, 9, 4], [27, 37, 4, 4], [27, 45, 4, 4], [17, 42, 9, 4], [38, 42, 8, 4]]);
+        blocks(ctx, "#f6e8d8", [[29, 34, 3, 3], [29, 42, 3, 3], [29, 50, 3, 3]]);
+        break;
+      case "bonnet":
+        blocks(ctx, color, [[15, 28, 34, 8], [18, 21, 30, 8], [22, 15, 23, 8], [27, 11, 14, 7], [12, 34, 40, 6], [17, 39, 7, 10], [44, 39, 7, 10]]);
+        blocks(ctx, detail, [[18, 31, 31, 4], [28, 19, 13, 4], [11, 48, 8, 6], [45, 48, 8, 6]]);
+        blocks(ctx, "#f2dfd0", [[24, 23, 4, 4], [38, 23, 4, 4]]);
+        break;
+      case "little-shoes":
+        blocks(ctx, color, [[9, 35, 19, 13], [14, 29, 14, 8], [35, 35, 19, 13], [39, 29, 14, 8], [7, 47, 23, 5], [33, 47, 23, 5]]);
+        blocks(ctx, detail, [[15, 37, 7, 4], [41, 37, 7, 4], [20, 31, 6, 4], [45, 31, 6, 4]]);
+        blocks(ctx, "#f7e8d4", [[11, 49, 14, 2], [37, 49, 14, 2]]);
+        break;
+      case "handbag":
+        blocks(ctx, color, [[14, 27, 36, 26], [18, 23, 28, 7], [20, 17, 4, 8], [42, 17, 4, 8]]);
+        blocks(ctx, detail, [[18, 31, 28, 4], [28, 34, 8, 7], [22, 44, 20, 4]]);
+        blocks(ctx, "#f1d59c", [[30, 35, 4, 4], [28, 20, 8, 3]]);
+        break;
+      case "ribbon":
+        blocks(ctx, color, [[8, 19, 24, 8], [13, 27, 8, 7], [20, 34, 8, 7], [27, 41, 8, 7], [34, 34, 8, 7], [41, 27, 8, 7], [47, 19, 10, 8]]);
+        blocks(ctx, detail, [[10, 21, 19, 3], [27, 36, 8, 3], [43, 29, 8, 3], [18, 29, 7, 3]]);
+        break;
+      case "necklace":
+        blocks(ctx, color, [[12, 16, 4, 12], [16, 28, 4, 9], [20, 37, 4, 8], [24, 45, 8, 4], [32, 48, 8, 4], [40, 45, 8, 4], [44, 37, 4, 8], [48, 28, 4, 9], [52, 16, 4, 12]]);
+        blocks(ctx, detail, [[27, 47, 10, 5], [29, 52, 6, 5], [30, 57, 4, 4], [13, 20, 3, 3], [53, 20, 3, 3]]);
+        break;
+      case "earrings":
+        blocks(ctx, color, [[18, 18, 5, 12], [17, 30, 8, 8], [19, 38, 4, 7], [40, 18, 5, 12], [39, 30, 8, 8], [41, 38, 4, 7]]);
+        blocks(ctx, detail, [[18, 42, 6, 8], [40, 42, 6, 8], [19, 49, 4, 5], [41, 49, 4, 5]]);
+        blocks(ctx, "#f8edda", [[19, 20, 2, 5], [41, 20, 2, 5]]);
+        break;
+      case "pocket-watch":
+        blocks(ctx, color, [[29, 8, 7, 5], [31, 13, 4, 7], [28, 18, 12, 5], [19, 24, 30, 28], [23, 20, 22, 5], [23, 51, 22, 5], [28, 56, 12, 4]]);
+        blocks(ctx, "#fff0cf", [[24, 29, 20, 18], [27, 26, 14, 3]]);
+        blocks(ctx, detail, [[32, 31, 3, 10], [34, 39, 9, 3], [30, 26, 3, 3], [38, 26, 3, 3]]);
+        blocks(ctx, "#e8c578", [[33, 9, 3, 3], [20, 31, 3, 4], [44, 42, 3, 4]]);
+        break;
+      case "tiny-clock":
+        blocks(ctx, color, [[17, 15, 30, 35], [22, 10, 20, 6], [12, 21, 5, 8], [47, 21, 5, 8], [21, 50, 5, 7], [38, 50, 5, 7]]);
+        blocks(ctx, "#fff0cf", [[22, 21, 20, 22]]);
+        blocks(ctx, detail, [[31, 24, 3, 10], [34, 32, 7, 3], [26, 45, 3, 3], [36, 45, 3, 3]]);
+        blocks(ctx, "#e9c775", [[30, 12, 4, 3], [20, 18, 3, 3], [42, 18, 3, 3]]);
+        break;
+      case "key":
+        blocks(ctx, color, [[12, 19, 18, 18], [17, 14, 8, 28], [27, 26, 27, 6], [46, 31, 5, 12], [53, 31, 5, 8]]);
+        blocks(ctx, detail, [[17, 24, 8, 8], [32, 28, 16, 2], [47, 33, 2, 7], [54, 33, 2, 5]]);
+        blocks(ctx, "#fff0cf", [[19, 26, 4, 4]]);
+        break;
+      case "locket":
+        blocks(ctx, color, [[29, 12, 6, 8], [26, 20, 12, 6], [20, 26, 24, 9], [24, 35, 16, 9], [28, 44, 8, 8], [31, 52, 3, 6]]);
+        blocks(ctx, detail, [[26, 29, 5, 5], [34, 29, 5, 5], [30, 36, 5, 5]]);
+        blocks(ctx, "#f4d18c", [[31, 16, 4, 5], [30, 28, 4, 3]]);
+        break;
+      case "friendship-bracelet":
+        blocks(ctx, color, [[16, 16, 7, 7], [23, 23, 7, 7], [30, 30, 7, 7], [37, 37, 7, 7], [44, 44, 7, 7], [20, 43, 7, 7], [27, 36, 7, 7], [34, 29, 7, 7], [41, 22, 7, 7], [48, 15, 7, 7]]);
+        blocks(ctx, detail, [[18, 18, 3, 3], [25, 25, 3, 3], [32, 32, 3, 3], [39, 39, 3, 3], [46, 46, 3, 3]]);
+        blocks(ctx, "#f0d477", [[24, 40, 5, 5], [39, 19, 5, 5]]);
+        break;
+      default:
+        throw new Error(`Missing accessory artwork for ${id}`);
+    }
+  }
+
+  function drawTreasureSticker(ctx, id, color, detail) {
+    switch (id) {
+      case "crystal":
+        blocks(ctx, color, [[26, 10, 12, 42], [14, 27, 13, 26], [37, 22, 14, 31]]);
+        blocks(ctx, detail, [[30, 15, 4, 31], [18, 32, 4, 16], [41, 27, 4, 20], [25, 52, 26, 5]]);
+        blocks(ctx, "#f6eaff", [[32, 13, 3, 15], [20, 30, 3, 8], [44, 25, 3, 9]]);
+        break;
+      case "gemstone":
+        blocks(ctx, color, [[20, 18, 24, 8], [14, 26, 36, 17], [20, 43, 24, 8], [26, 51, 12, 5]]);
+        blocks(ctx, detail, [[23, 22, 18, 4], [19, 29, 8, 11], [32, 29, 12, 11], [24, 42, 16, 6]]);
+        rect(ctx, 27, 25, 5, 4, "#f9f0e2");
+        break;
+      case "pearl":
+        blocks(ctx, "#d5c6bb", [[17, 38, 14, 14], [29, 25, 15, 15], [39, 39, 14, 14], [24, 47, 13, 12]]);
+        blocks(ctx, color, [[18, 35, 14, 14], [30, 22, 15, 15], [40, 36, 14, 14], [25, 44, 13, 12], [33, 39, 11, 12]]);
+        blocks(ctx, "#fff8ec", [[20, 38, 5, 5], [32, 25, 5, 5], [42, 39, 5, 5], [27, 47, 4, 4]]);
+        break;
+      case "seashell":
+        blocks(ctx, color, [[29, 14, 8, 12], [21, 20, 8, 8], [37, 20, 8, 8], [16, 27, 8, 8], [42, 27, 8, 8], [13, 35, 42, 16], [19, 51, 30, 5]]);
+        blocks(ctx, detail, [[30, 26, 4, 24], [23, 29, 4, 21], [37, 29, 4, 21], [17, 37, 4, 12], [43, 37, 4, 12], [22, 53, 24, 3]]);
+        break;
+      case "feather":
+        blocks(ctx, color, [[30, 9, 10, 10], [23, 17, 18, 8], [18, 25, 25, 8], [14, 33, 28, 8], [18, 41, 20, 8], [22, 49, 13, 7]]);
+        blocks(ctx, detail, [[31, 14, 4, 39], [22, 27, 10, 4], [35, 23, 9, 4], [18, 35, 13, 4], [34, 34, 9, 4], [22, 43, 10, 4]]);
+        blocks(ctx, "#e5d9ef", [[31, 16, 3, 7], [20, 29, 6, 3], [36, 25, 6, 3]]);
+        break;
+      case "acorn":
+        blocks(ctx, color, [[24, 23, 18, 25], [20, 28, 26, 16], [23, 18, 20, 7], [18, 21, 28, 8], [29, 14, 8, 7], [31, 10, 4, 6]]);
+        blocks(ctx, detail, [[21, 23, 7, 6], [29, 22, 7, 6], [37, 23, 7, 6], [28, 31, 4, 11], [20, 29, 4, 8]]);
+        blocks(ctx, "#f1d7a4", [[28, 35, 4, 6]]);
+        break;
+      case "tiny-bottle":
+        blocks(ctx, color, [[27, 10, 10, 7], [29, 17, 6, 7], [22, 24, 20, 25], [18, 29, 4, 15], [42, 29, 4, 15], [25, 49, 14, 5]]);
+        blocks(ctx, detail, [[25, 32, 14, 12], [29, 28, 6, 4], [22, 26, 3, 7], [39, 26, 3, 7]]);
+        blocks(ctx, "#f4fbef", [[24, 27, 3, 8], [31, 12, 3, 3]]);
+        break;
+      case "glass-marble":
+        blocks(ctx, "#9db9d9", [[25, 12, 15, 5], [17, 17, 31, 7], [12, 24, 41, 22], [17, 46, 31, 7], [25, 53, 15, 5]]);
+        blocks(ctx, color, [[25, 17, 17, 7], [17, 24, 27, 7], [25, 31, 22, 8], [17, 39, 31, 7], [24, 46, 16, 5]]);
+        blocks(ctx, detail, [[21, 21, 7, 6], [29, 29, 5, 4], [39, 39, 5, 4]]);
+        rect(ctx, 21, 20, 4, 4, "#fff5e3");
+        break;
+      case "little-bell":
+        blocks(ctx, color, [[28, 12, 10, 7], [31, 19, 5, 7], [22, 26, 23, 20], [18, 44, 31, 6], [28, 50, 12, 5]]);
+        blocks(ctx, detail, [[26, 30, 14, 5], [24, 37, 19, 5], [31, 51, 5, 4]]);
+        rect(ctx, 31, 29, 4, 4, "#fff1bd");
+        break;
+      case "star-charm":
+        blocks(ctx, color, [[29, 10, 8, 12], [24, 20, 6, 9], [36, 20, 6, 9], [13, 28, 17, 8], [36, 28, 17, 8], [21, 35, 22, 8], [25, 43, 14, 7], [29, 50, 7, 5], [30, 6, 5, 5]]);
+        blocks(ctx, detail, [[31, 21, 4, 21], [18, 29, 11, 4], [37, 29, 11, 4]]);
+        rect(ctx, 31, 29, 4, 4, "#fff5cf");
+        break;
+      case "fairy-dust-jar":
+        blocks(ctx, color, [[25, 12, 14, 7], [28, 19, 8, 6], [19, 25, 26, 25], [15, 31, 4, 14], [45, 31, 4, 14], [23, 50, 18, 5]]);
+        blocks(ctx, detail, [[22, 29, 20, 15], [27, 10, 10, 4]]);
+        blocks(ctx, "#f9e99c", [[25, 32, 3, 3], [35, 36, 3, 3], [29, 41, 3, 3], [38, 30, 3, 3], [25, 24, 3, 3]]);
+        break;
+      case "pressed-flower":
+        blocks(ctx, "#f3e7d4", [[12, 10, 40, 44], [17, 15, 30, 34]]);
+        blocks(ctx, detail, [[31, 28, 3, 16], [22, 38, 10, 3], [34, 35, 9, 3]]);
+        flowerPixel(ctx, 32, 23, color, "#e6bf71", 3);
+        blocks(ctx, "#fff9ec", [[17, 15, 4, 4], [42, 45, 4, 4]]);
+        break;
+      case "antique-key":
+        blocks(ctx, color, [[13, 16, 19, 7], [21, 9, 7, 7], [10, 23, 7, 8], [17, 29, 32, 6], [42, 34, 6, 11], [50, 34, 6, 7]]);
+        blocks(ctx, detail, [[17, 18, 9, 4], [24, 31, 17, 2], [44, 36, 2, 6], [52, 36, 2, 4]]);
+        blocks(ctx, "#e8c779", [[17, 12, 4, 4], [30, 17, 4, 4], [21, 23, 4, 4]]);
+        break;
+      default:
+        throw new Error(`Missing treasure artwork for ${id}`);
+    }
+  }
+
+  function drawScenerySticker(ctx, id, color, detail) {
+    switch (id) {
+      case "lavender-meadow":
+        blocks(ctx, "#dce8f3", [[8, 12, 48, 23], [3, 21, 58, 18]]);
+        blocks(ctx, "#a9badc", [[9, 19, 13, 5], [30, 13, 14, 5], [47, 22, 10, 5]]);
+        blocks(ctx, "#9dbc83", [[5, 37, 54, 15], [12, 33, 18, 7], [35, 30, 19, 9]]);
+        blocks(ctx, "#64875d", [[4, 49, 56, 7]]);
+        for (const [x, y] of [[12, 37], [21, 41], [30, 35], [42, 40], [52, 34]]) {
+          blocks(ctx, "#8171af", [[x, y, 4, 8], [x - 3, y + 3, 3, 4], [x + 4, y + 4, 3, 4]]);
+          pixel(ctx, x + 1, y + 1, "#d7c6ec", 2);
+        }
+        break;
+      case "mushroom-forest":
+        blocks(ctx, "#a8c3a0", [[4, 17, 15, 24], [24, 11, 16, 29], [45, 16, 15, 24]]);
+        blocks(ctx, "#6e8d70", [[8, 25, 7, 17], [28, 20, 8, 21], [49, 24, 7, 18]]);
+        blocks(ctx, "#78966b", [[3, 42, 58, 12], [0, 51, 64, 6]]);
+        blocks(ctx, "#e29caa", [[10, 35, 16, 7], [13, 31, 10, 6], [36, 39, 18, 6], [40, 35, 10, 5]]);
+        blocks(ctx, "#f5e5cd", [[15, 41, 6, 9], [42, 44, 7, 7], [20, 44, 7, 7]]);
+        blocks(ctx, "#fff0cf", [[15, 34, 3, 3], [22, 35, 3, 3], [42, 38, 3, 3]]);
+        break;
+      case "butterfly-garden":
+        blocks(ctx, "#d8e9e9", [[5, 10, 54, 27], [10, 17, 43, 20]]);
+        blocks(ctx, "#87a975", [[3, 39, 58, 14], [0, 51, 64, 7]]);
+        blocks(ctx, "#b8c88c", [[8, 35, 48, 8]]);
+        for (const [x, y, c] of [[13, 39, "#e98bab"], [26, 35, "#f5d477"], [44, 40, "#9d8bd2"], [53, 35, "#e98bab"]]) {
+          blocks(ctx, "#56845a", [[x + 3, y + 5, 3, 10]]);
+          flowerPixel(ctx, x, y, c, "#f5d477", 3);
+        }
+        blocks(ctx, "#e7a5cf", [[14, 17, 8, 7], [20, 21, 5, 6], [25, 17, 8, 7], [21, 20, 5, 8]]);
+        blocks(ctx, "#90c4d2", [[40, 14, 7, 7], [46, 18, 5, 6], [51, 14, 7, 7], [47, 18, 5, 8]]);
+        rect(ctx, 22, 20, 4, 4, "#6d5b70");
+        rect(ctx, 47, 17, 4, 4, "#6d5b70");
+        break;
+      case "moonlit-pond":
+        blocks(ctx, "#626d96", [[7, 8, 50, 27], [2, 17, 60, 25]]);
+        blocks(ctx, "#e8dcae", [[42, 9, 11, 11], [38, 13, 4, 7], [51, 13, 4, 7]]);
+        blocks(ctx, "#486c82", [[5, 37, 54, 15], [12, 34, 40, 6]]);
+        blocks(ctx, "#94c8d0", [[14, 40, 15, 3], [34, 46, 17, 3], [23, 51, 11, 2]]);
+        blocks(ctx, "#66876b", [[0, 48, 13, 8], [50, 46, 14, 10]]);
+        blocks(ctx, "#d7cfa6", [[16, 36, 3, 3], [28, 34, 3, 3], [51, 32, 3, 3]]);
+        break;
+      case "flower-cottage":
+        blocks(ctx, "#9ab17c", [[4, 40, 56, 14], [0, 51, 64, 7]]);
+        blocks(ctx, "#f0d7b6", [[18, 27, 29, 22], [15, 32, 35, 17]]);
+        blocks(ctx, "#bd7b82", [[13, 27, 37, 7], [20, 21, 24, 7], [26, 16, 12, 6], [10, 32, 8, 5], [48, 32, 7, 5]]);
+        blocks(ctx, "#825d5a", [[29, 36, 8, 13], [22, 32, 7, 7], [39, 32, 7, 7]]);
+        blocks(ctx, "#b9dbe0", [[24, 34, 4, 4], [41, 34, 4, 4]]);
+        for (const [x, y, c] of [[10, 43, "#e58ca5"], [19, 47, "#f0d275"], [45, 45, "#9d89c7"], [54, 41, "#e58ca5"]]) {
+          blocks(ctx, "#5e875c", [[x + 2, y + 4, 3, 8]]);
+          flowerPixel(ctx, x, y, c, "#f4d276", 2);
+        }
+        break;
+      case "enchanted-greenhouse":
+        blocks(ctx, "#91aa91", [[8, 48, 48, 8], [13, 54, 38, 4]]);
+        blocks(ctx, "#83b8bc", [[14, 22, 36, 29], [20, 14, 24, 8], [26, 9, 12, 6]]);
+        blocks(ctx, "#dceee4", [[17, 25, 11, 20], [36, 24, 12, 20]]);
+        blocks(ctx, "#728a7c", [[11, 47, 42, 5], [14, 21, 4, 30], [48, 21, 4, 30], [30, 19, 4, 32], [19, 14, 26, 4]]);
+        blocks(ctx, "#6a9967", [[20, 38, 4, 10], [38, 35, 4, 13], [28, 33, 4, 15]]);
+        blocks(ctx, "#9abf78", [[16, 33, 8, 4], [34, 29, 10, 4], [24, 27, 8, 4]]);
+        blocks(ctx, "#ebd18a", [[21, 30, 3, 3], [39, 26, 3, 3], [29, 24, 3, 3], [44, 38, 3, 3]]);
+        break;
+      case "cherry-grove":
+        blocks(ctx, "#dae7ee", [[6, 8, 52, 29], [2, 21, 60, 23]]);
+        blocks(ctx, "#92a977", [[0, 42, 64, 15]]);
+        blocks(ctx, "#775c57", [[13, 27, 8, 24], [29, 22, 8, 30], [46, 28, 7, 23]]);
+        blocks(ctx, "#e9a9c5", [[5, 13, 16, 14], [10, 8, 14, 10], [23, 16, 15, 12], [28, 10, 14, 11], [40, 14, 17, 13], [43, 9, 13, 9]]);
+        blocks(ctx, "#f4c8d8", [[12, 15, 4, 4], [27, 18, 4, 4], [37, 13, 4, 4], [47, 17, 4, 4], [21, 29, 3, 3], [55, 33, 3, 3]]);
+        blocks(ctx, "#f6e8ed", [[7, 39, 3, 3], [34, 46, 3, 3], [52, 39, 3, 3]]);
+        break;
+      case "fairy-village":
+        blocks(ctx, "#d9e2ef", [[4, 10, 56, 27], [0, 20, 64, 22]]);
+        blocks(ctx, "#91a979", [[0, 39, 64, 17], [0, 52, 64, 6]]);
+        blocks(ctx, "#dcae9b", [[7, 31, 15, 15], [25, 23, 16, 23], [44, 30, 14, 16]]);
+        blocks(ctx, "#886b84", [[5, 30, 19, 6], [23, 22, 20, 6], [42, 29, 18, 6]]);
+        blocks(ctx, "#a88fc1", [[10, 25, 9, 6], [29, 17, 9, 6], [47, 24, 8, 6]]);
+        blocks(ctx, "#76575b", [[13, 37, 5, 9], [31, 35, 6, 11], [49, 38, 5, 8]]);
+        blocks(ctx, "#f6dc9e", [[9, 37, 3, 4], [27, 29, 4, 4], [36, 28, 4, 4], [46, 36, 3, 4]]);
+        blocks(ctx, "#67865e", [[3, 43, 4, 7], [21, 46, 4, 5], [41, 45, 4, 6], [58, 43, 4, 7]]);
+        break;
+      case "crystal-cave":
+        blocks(ctx, "#544f78", [[6, 10, 52, 10], [2, 17, 14, 21], [48, 16, 14, 23], [8, 33, 48, 17]]);
+        blocks(ctx, "#342f57", [[15, 20, 34, 25], [19, 15, 25, 7]]);
+        blocks(ctx, "#8d7ebd", [[18, 29, 8, 20], [27, 22, 8, 28], [40, 28, 9, 21], [11, 37, 7, 13]]);
+        blocks(ctx, "#b4a1dd", [[20, 32, 3, 10], [29, 25, 3, 13], [43, 31, 3, 11]]);
+        blocks(ctx, "#86c4d2", [[32, 35, 8, 15], [35, 29, 5, 8], [52, 37, 6, 12]]);
+        blocks(ctx, "#d5c9e8", [[34, 37, 3, 8], [54, 39, 2, 6]]);
+        break;
+      case "autumn-woodland":
+        blocks(ctx, "#d7b889", [[4, 10, 56, 28], [0, 20, 64, 23]]);
+        blocks(ctx, "#9f9169", [[0, 41, 64, 16], [0, 52, 64, 6]]);
+        blocks(ctx, "#765d4b", [[12, 25, 7, 27], [30, 18, 8, 34], [48, 27, 7, 25]]);
+        blocks(ctx, "#d27d50", [[5, 16, 17, 15], [10, 10, 15, 12], [24, 12, 18, 14], [29, 7, 17, 12], [43, 17, 17, 14], [46, 11, 15, 10]]);
+        blocks(ctx, "#e7b45f", [[9, 19, 5, 5], [19, 14, 4, 4], [31, 14, 5, 5], [39, 10, 4, 4], [49, 20, 5, 5]]);
+        blocks(ctx, "#c77a4f", [[7, 43, 4, 3], [22, 48, 5, 3], [41, 43, 4, 3], [56, 48, 4, 3]]);
+        break;
+      case "snowy-garden":
+        blocks(ctx, "#c8d8e3", [[4, 9, 56, 29], [0, 20, 64, 22]]);
+        blocks(ctx, "#f1f0eb", [[0, 39, 64, 18], [4, 34, 17, 8], [40, 33, 20, 9]]);
+        blocks(ctx, "#8d9f9b", [[14, 24, 5, 16], [45, 21, 5, 17]]);
+        blocks(ctx, "#77967c", [[10, 21, 13, 10], [41, 19, 15, 11]]);
+        blocks(ctx, "#f5e4d8", [[27, 38, 10, 11], [29, 32, 7, 8]]);
+        blocks(ctx, "#e6c6bd", [[29, 34, 2, 2], [34, 34, 2, 2]]);
+        blocks(ctx, "#92beca", [[15, 17, 3, 3], [34, 15, 3, 3], [53, 28, 3, 3], [7, 30, 3, 3], [39, 46, 3, 3]]);
+        break;
+      case "starry-garden":
+        blocks(ctx, "#535d88", [[4, 8, 56, 32], [0, 18, 64, 25]]);
+        blocks(ctx, "#e7d99f", [[11, 13, 8, 8], [15, 9, 8, 8], [19, 13, 8, 8]]);
+        blocks(ctx, "#fff0ba", [[14, 12, 4, 4]]);
+        blocks(ctx, "#e7d99f", [[8, 27, 3, 3], [32, 15, 3, 3], [44, 25, 3, 3], [54, 12, 3, 3], [27, 31, 3, 3]]);
+        blocks(ctx, "#7d986f", [[0, 40, 64, 17], [0, 52, 64, 6]]);
+        blocks(ctx, "#597a5e", [[9, 34, 7, 12], [48, 34, 7, 12]]);
+        blocks(ctx, "#c3ae85", [[29, 40, 8, 17], [23, 49, 20, 5]]);
+        blocks(ctx, "#d69aa8", [[8, 39, 4, 4], [51, 39, 4, 4], [14, 45, 4, 4], [47, 46, 4, 4]]);
+        break;
+      default:
+        throw new Error(`Missing scenery artwork for ${id}`);
+    }
+  }
+
+  function drawMagicalAccents(ctx, id) {
+    const accents = {
+      "pink-rose": [[21, 16], [44, 25], [17, 37]],
+      "bellflower": [[8, 35], [49, 37], [31, 8]],
+      "lavender": [[11, 14], [52, 20], [28, 6]],
+      "daisy": [[19, 17], [43, 19], [49, 38]],
+      "tulip": [[18, 15], [45, 28], [25, 39]],
+      "forget-me-not": [[13, 13], [49, 15], [52, 32]],
+      "bluebell": [[9, 32], [48, 36], [31, 7]],
+      "sunflower": [[17, 12], [46, 14], [50, 37]],
+      "clover": [[14, 16], [46, 20], [19, 41]],
+      "poppy": [[11, 11], [46, 16], [49, 36]],
+      "fairy-mushroom": [[13, 25], [48, 27], [31, 8]],
+      "glow-mushroom": [[12, 31], [49, 27], [31, 10]],
+      "potted-plant": [[14, 19], [48, 14], [50, 39]],
+      "magic-seed": [[21, 22], [45, 18], [25, 51]],
+      "bunny": [[14, 13], [49, 11], [51, 47]],
+      "bee": [[14, 15], [50, 15], [50, 48]],
+      "butterfly": [[6, 13], [54, 14], [31, 8]],
+      "ladybug": [[17, 23], [47, 23], [49, 50]],
+      "hedgehog": [[12, 20], [51, 22], [54, 43]],
+      "fox": [[13, 12], [47, 12], [54, 47]],
+      "deer": [[24, 7], [49, 9], [50, 45]],
+      "frog": [[10, 26], [51, 27], [32, 16]],
+      "mouse": [[12, 18], [52, 18], [55, 48]],
+      "squirrel": [[13, 12], [54, 18], [52, 48]],
+      "snail": [[15, 20], [48, 20], [53, 51]],
+      "bird": [[14, 24], [49, 21], [42, 49]],
+      "raccoon": [[14, 18], [48, 17], [56, 52]],
+      "bear": [[15, 16], [47, 16], [50, 49]],
+      "moth": [[6, 17], [55, 16], [31, 9]],
+      "hair-bow": [[8, 19], [54, 18], [32, 12]],
+      "flower-crown": [[10, 29], [54, 28], [32, 10]],
+      "pretty-dress": [[12, 35], [51, 35], [32, 8]],
+      "cardigan": [[12, 23], [52, 23], [31, 12]],
+      "bonnet": [[10, 26], [54, 26], [31, 8]],
+      "little-shoes": [[7, 34], [55, 34], [31, 20]],
+      "handbag": [[11, 25], [52, 25], [31, 12]],
+      "ribbon": [[7, 18], [56, 18], [31, 51]],
+      "necklace": [[10, 17], [53, 17], [31, 53]],
+      "earrings": [[15, 18], [44, 18], [31, 51]],
+      "pocket-watch": [[17, 20], [47, 20], [32, 58]],
+      "tiny-clock": [[14, 18], [50, 18], [32, 54]],
+      "key": [[10, 16], [54, 27], [32, 48]],
+      "locket": [[24, 16], [40, 16], [31, 57]],
+      "friendship-bracelet": [[13, 15], [49, 15], [32, 52]],
+      "crystal": [[14, 25], [49, 20], [32, 7]],
+      "gemstone": [[13, 25], [50, 25], [31, 53]],
+      "pearl": [[15, 35], [49, 37], [32, 17]],
+      "seashell": [[10, 32], [53, 32], [31, 10]],
+      "feather": [[17, 20], [47, 25], [31, 7]],
+      "acorn": [[19, 18], [44, 18], [31, 8]],
+      "tiny-bottle": [[15, 25], [49, 25], [32, 8]],
+      "glass-marble": [[12, 23], [51, 30], [32, 9]],
+      "little-bell": [[15, 27], [49, 27], [32, 8]],
+      "star-charm": [[15, 27], [49, 27], [32, 5]],
+      "fairy-dust-jar": [[13, 28], [50, 28], [32, 8]],
+      "pressed-flower": [[9, 12], [51, 49], [32, 8]],
+      "antique-key": [[8, 14], [56, 29], [30, 7]],
+      "lavender-meadow": [[7, 15], [53, 17], [31, 29]],
+      "mushroom-forest": [[8, 13], [55, 15], [31, 10]],
+      "butterfly-garden": [[8, 12], [54, 12], [31, 30]],
+      "moonlit-pond": [[9, 11], [33, 17], [55, 30]],
+      "flower-cottage": [[10, 21], [53, 25], [31, 13]],
+      "enchanted-greenhouse": [[12, 12], [50, 12], [32, 17]],
+      "cherry-grove": [[8, 12], [55, 12], [32, 30]],
+      "fairy-village": [[8, 15], [54, 14], [32, 11]],
+      "crystal-cave": [[8, 13], [53, 15], [31, 10]],
+      "autumn-woodland": [[8, 12], [53, 12], [31, 6]],
+      "snowy-garden": [[8, 15], [53, 15], [32, 28]],
+      "starry-garden": [[8, 9], [54, 20], [32, 28]]
+    };
+
+    (accents[id] || []).forEach(([x, y], index) => {
+      const shade = index % 2 ? "#fff3c4" : "#f6e5ff";
+      blocks(ctx, shade, [[x + 2, y, 2, 6], [x, y + 2, 6, 2], [x + 2, y + 2, 2, 2]]);
+    });
+  }
+
   function drawSticker(artId, magical = false, size = 128) {
     const entry = drawings[artId];
     if (!entry) {
@@ -374,32 +947,18 @@ window.StickerArt = (() => {
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0, 0, 64, 64);
 
-    if (type === "mushroom") {
-      drawMushroom(ctx, color, detail);
-    } else if (type === "pot") {
-      drawPottedPlant(ctx, color, detail);
-    } else if (type === "seed") {
-      drawSeed(ctx, color, detail);
-    } else if (type === "rose" || type === "bell" ||
-        type === "lavender" || type === "daisy" ||
-        type === "tulip" || type === "cluster" ||
-        type === "sunflower" || type === "clover" ||
-        type === "poppy") {
-      drawFlower(ctx, type, color, detail);
-    } else if (
-      ["bunny", "bee", "butterfly", "ladybug", "hedgehog",
-       "fox", "deer", "frog", "mouse", "squirrel",
-       "snail", "bird", "raccoon", "bear", "moth"].includes(type)
-    ) {
-      drawAnimal(ctx, type, color, detail);
-    } else if (
-      ["meadow", "forest", "garden", "pond", "cottage",
-       "greenhouse", "grove", "village", "cave", "autumn",
-       "snow", "night"].includes(type)
-    ) {
-      drawScene(ctx, type, color, detail);
+    if (plantIds.has(artId)) {
+      drawPlantSticker(ctx, artId, color, detail);
+    } else if (critterIds.has(artId)) {
+      drawCritterSticker(ctx, artId, color, detail);
+    } else if (accessoryIds.has(artId)) {
+      drawAccessorySticker(ctx, artId, color, detail);
+    } else if (treasureIds.has(artId)) {
+      drawTreasureSticker(ctx, artId, color, detail);
+    } else if (sceneryIds.has(artId)) {
+      drawScenerySticker(ctx, artId, color, detail);
     } else {
-      drawObject(ctx, type, color, detail);
+      throw new Error(`Missing artwork category for ${artId}`);
     }
 
     if (magical) {
@@ -410,6 +969,7 @@ window.StickerArt = (() => {
       pixel(ctx, 12, 48, "#fff3b0", 3);
       pixel(ctx, 32, 5, "#fff3b0", 3);
       ctx.globalAlpha = 1;
+      drawMagicalAccents(ctx, artId);
     }
 
     const output = document.createElement("canvas");
