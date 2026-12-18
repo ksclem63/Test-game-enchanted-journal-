@@ -242,3 +242,486 @@ The next part is connecting these descriptions to your actual My Journal page. W
 - Crafting recipes, with ingredient pictures.
 - Whether a recipe has been discovered.
 One little rule: I haven't added chamomile, jasmine, or other flowers that aren't in your original list. We'll only make recipes from things you actually collect.
+
+
+Now I understand the system you're aiming for. Each collectible gets **two separate journal tabs**, one Normal and one Magical. Each tab has its own description, appearance, uses, and crafting possibilities.
+
+I'm also changing the crafting rules so every eligible item can mix with other processed ingredients, not just fresh flowers.
+
+### **The 13 entries and their processing**
+
+| Collectible     | Processing                  |
+| --------------- | --------------------------- |
+| Pink Rose       | Dried, flower oil, mixtures |
+| Bellflowers     | Dried, flower oil, mixtures |
+| Lavender        | Dried, flower oil, mixtures |
+| Daisies         | Dried, flower oil, mixtures |
+| Tulips          | Dried, flower oil, mixtures |
+| Forget-me-nots  | Dried, flower oil, mixtures |
+| Bluebells       | Dried, flower oil, mixtures |
+| Sunflowers      | Dried, flower oil, mixtures |
+| Clovers         | Dried, flower oil, mixtures |
+| Poppies         | Dried, flower oil, mixtures |
+| Fairy Mushrooms | Dried, roasted, mixtures    |
+| Glow Mushrooms  | Dried, roasted, mixtures    |
+| Magical Seeds   | Dried, roasted, mixtures    |
+
+For the seeds, I'll use **Moonflower Seeds** as the real-world-inspired name for the magical variety. The normal journal tab can be called Moonflower Seeds, and the magical tab can be called Enchanted Moonflower Seeds.
+
+## **Copy-paste code**
+
+This version creates 26 individual journal tabs from 13 original designs. It also keeps the crafting system limited to two ingredients per mixture.
+
+- Fresh flowers can become flower oil or dried flowers.
+- Mushrooms can become dried or roasted mushrooms.
+- Seeds can become dried or roasted seeds.
+- Processed products can be combined with compatible oils, flowers, dried ingredients, roasted ingredients, seeds, and mushrooms.
+- Normal and Magical products retain their version.
+
+```
+
+// ============================================
+// FLOWERS & PLANTS — COMPLETE JOURNAL SYSTEM
+// 13 original designs / 26 journal tabs
+// ============================================
+
+window.PLANT_JOURNAL = [
+
+  {
+    id: "pink-rose",
+    name: "Pink Rose",
+    art: "pink-rose",
+    rarity: "Common",
+    normal: {
+      tab: "Pink Rose",
+      description: "A delicate pink rose with soft layered petals and a sweet floral scent.",
+      appearance: "Rounded pink petals overlap around a small center. It has a slender green stem and two leafy branches.",
+      uses: ["Flower arrangements", "Decorations", "Flower oil", "Dried flowers"],
+      products: ["Rose-infused oil", "Dried rose petals", "Dried rose buds"],
+      abilities: ["Has a sweet floral fragrance.", "Can be preserved as a decorative flower."]
+    },
+    magical: {
+      tab: "Magical Pink Rose",
+      description: "A glowing pink rose with golden petal edges and tiny floating sparkles.",
+      appearance: "Soft pink petals shimmer with golden edges. Its center glows warmly, and tiny lights float around its stem.",
+      uses: ["Magical flower arrangements", "Enchanted flower oil", "Magical dried flowers"],
+      products: ["Enchanted rose oil", "Dried enchanted rose petals", "Magical rose potpourri"],
+      abilities: ["Leaves tiny golden sparkles.", "Gives nearby flowers a gentle magical glow."]
+    },
+    processing: ["flower-oil", "dry"]
+  },
+
+  {
+    id: "bellflower",
+    name: "Bellflower",
+    art: "bellflower",
+    rarity: "Common",
+    normal: {
+      tab: "Bellflowers",
+      description: "A cluster of little violet bell-shaped flowers growing on slender green stems.",
+      appearance: "Small hanging flowers with five delicate petals and curved bell-shaped blossoms.",
+      uses: ["Flower arrangements", "Flower oil", "Dried bouquets", "Decorations"],
+      products: ["Bellflower-infused oil", "Dried bellflowers", "Bellflower potpourri"],
+      abilities: ["Makes lovely woodland decorations.", "Keeps its recognizable shape when dried."]
+    },
+    magical: {
+      tab: "Magical Bellflowers",
+      description: "Shimmering violet bells with glowing centers and tiny floating stars.",
+      appearance: "The violet bells have luminous edges, and their centers shine with pale lavender light.",
+      uses: ["Enchanted arrangements", "Magical flower oil", "Magical dried bouquets"],
+      products: ["Enchanted bellflower oil", "Dried magical bellflowers", "Enchanted potpourri"],
+      abilities: ["Makes a tiny chiming sound when moved.", "Glows softly in dim surroundings."]
+    },
+    processing: ["flower-oil", "dry"]
+  },
+
+  {
+    id: "lavender",
+    name: "Lavender",
+    art: "lavender",
+    rarity: "Common",
+    normal: {
+      tab: "Lavender",
+      description: "A bundle of slender green stems covered in fragrant little purple flowers.",
+      appearance: "Long stems with narrow leaves and clusters of tiny purple blossoms.",
+      uses: ["Flower oil", "Dried flowers", "Sachets", "Potpourri"],
+      products: ["Lavender-infused oil", "Dried lavender", "Lavender sachets"],
+      abilities: ["Has a recognizable herbal fragrance.", "Can be stored in dried bundles."]
+    },
+    magical: {
+      tab: "Magical Lavender",
+      description: "Glowing lavender sprigs surrounded by soft violet glitter.",
+      appearance: "Purple flowers shimmer with tiny lights, while the green stems have a faint lavender glow.",
+      uses: ["Enchanted flower oil", "Magical sachets", "Magical dried flowers"],
+      products: ["Enchanted lavender oil", "Dried magical lavender", "Magical lavender sachets"],
+      abilities: ["Leaves a violet sparkle when gathered.", "Gives off a gentle magical fragrance."]
+    },
+    processing: ["flower-oil", "dry"]
+  },
+
+  {
+    id: "daisy",
+    name: "Daisy",
+    art: "daisy",
+    rarity: "Common",
+    normal: {
+      tab: "Daisies",
+      description: "A cheerful white flower with a sunny yellow center and delicate petals.",
+      appearance: "A golden-yellow center surrounded by slender white petals on a green stem.",
+      uses: ["Flower arrangements", "Flower oil", "Dried flowers", "Pressed flowers"],
+      products: ["Daisy-infused oil", "Dried daisies", "Pressed daisies"],
+      abilities: ["Makes cheerful flower arrangements.", "Can be preserved in a flower press."]
+    },
+    magical: {
+      tab: "Magical Daisies",
+      description: "A sparkling white daisy with a glowing golden center.",
+      appearance: "Its white petals shimmer, and its yellow center shines like a tiny sun.",
+      uses: ["Enchanted arrangements", "Magical flower oil", "Magical dried flowers"],
+      products: ["Enchanted daisy oil", "Dried magical daisies", "Magical pressed daisies"],
+      abilities: ["Produces a warm golden shimmer.", "Makes nearby flowers sparkle."]
+    },
+    processing: ["flower-oil", "dry"]
+  },
+
+  {
+    id: "tulip",
+    name: "Tulip",
+    art: "tulip",
+    rarity: "Common",
+    normal: {
+      tab: "Tulips",
+      description: "A pastel tulip with smooth cup-shaped petals and two pointed green leaves.",
+      appearance: "Overlapping petals form a rounded cup at the top of a straight green stem.",
+      uses: ["Flower arrangements", "Flower oil", "Dried flowers", "Pressed flowers"],
+      products: ["Tulip-infused oil", "Dried tulips", "Pressed tulips"],
+      abilities: ["Available in many colors.", "Makes lovely seasonal decorations."]
+    },
+    magical: {
+      tab: "Magical Tulips",
+      description: "A shimmering pastel tulip with a soft pearly magical glow.",
+      appearance: "Its petals have a rainbow-like sheen, with little lights along the edges.",
+      uses: ["Magical arrangements", "Enchanted flower oil", "Magical dried flowers"],
+      products: ["Enchanted tulip oil", "Dried magical tulips", "Magical pressed tulips"],
+      abilities: ["Its colors shimmer in changing light.", "Produces tiny pastel sparkles."]
+    },
+    processing: ["flower-oil", "dry"]
+  },
+
+  {
+    id: "forget-me-not",
+    name: "Forget-me-not",
+    art: "forget-me-not",
+    rarity: "Uncommon",
+    normal: {
+      tab: "Forget-me-nots",
+      description: "Tiny blue flowers with five rounded petals and little pale centers.",
+      appearance: "Small blue blossoms grouped together along delicate green stems.",
+      uses: ["Flower oil", "Dried flowers", "Pressed flowers", "Keepsakes"],
+      products: ["Forget-me-not-infused oil", "Dried forget-me-nots", "Pressed forget-me-nots"],
+      abilities: ["Traditionally represents remembrance.", "Makes delicate pressed-flower decorations."]
+    },
+    magical: {
+      tab: "Magical Forget-me-nots",
+      description: "Little blue flowers with glowing centers and twinkling lights.",
+      appearance: "Each blue blossom shines with a pale blue center and tiny floating lights.",
+      uses: ["Magical flower oil", "Magical dried flowers", "Enchanted keepsakes"],
+      products: ["Enchanted forget-me-not oil", "Dried magical forget-me-nots", "Magical pressed flowers"],
+      abilities: ["Leaves little blue lights behind.", "Glows more brightly beside treasured objects."]
+    },
+    processing: ["flower-oil", "dry"]
+  },
+
+  {
+    id: "bluebell",
+    name: "Bluebell",
+    art: "bluebell",
+    rarity: "Common",
+    normal: {
+      tab: "Bluebells",
+      description: "A little bunch of drooping blue flowers growing along curved green stems.",
+      appearance: "Slender stems carry several hanging bell-shaped blue blossoms.",
+      uses: ["Flower oil", "Dried flowers", "Flower arrangements", "Decorations"],
+      products: ["Bluebell-infused oil", "Dried bluebells", "Bluebell potpourri"],
+      abilities: ["A recognizable woodland flower.", "Can be dried for decorative bouquets."]
+    },
+    magical: {
+      tab: "Magical Bluebells",
+      description: "Glowing blue bells with star-shaped sparkles and shimmering petals.",
+      appearance: "The flowers have luminous blue edges and a cool moonlit glow.",
+      uses: ["Enchanted arrangements", "Magical flower oil", "Magical dried flowers"],
+      products: ["Enchanted bluebell oil", "Dried magical bluebells", "Magical woodland potpourri"],
+      abilities: ["Makes a soft chiming sound.", "Provides a gentle blue light."]
+    },
+    processing: ["flower-oil", "dry"]
+  },
+
+  {
+    id: "sunflower",
+    name: "Sunflower",
+    art: "sunflower",
+    rarity: "Uncommon",
+    normal: {
+      tab: "Sunflowers",
+      description: "A cheerful golden flower with a large dark center and broad green leaves.",
+      appearance: "Bright yellow petals surround a round brown seed-filled center.",
+      uses: ["Flower oil", "Dried flowers", "Flower arrangements", "Decorations"],
+      products: ["Sunflower-infused oil", "Dried sunflower heads", "Sunflower seeds"],
+      abilities: ["Produces seeds.", "Can be preserved as a dried flower."]
+    },
+    magical: {
+      tab: "Magical Sunflowers",
+      description: "A golden sunflower with bright glowing petals and a sunny magical shimmer.",
+      appearance: "Golden petals radiate warm light around a sparkling central disk.",
+      uses: ["Magical flower oil", "Magical dried flowers", "Enchanted arrangements"],
+      products: ["Enchanted sunflower oil", "Dried magical sunflowers", "Golden sunflower seeds"],
+      abilities: ["Produces a warm golden glow.", "Makes nearby plants shimmer."]
+    },
+    processing: ["flower-oil", "dry"]
+  },
+
+  {
+    id: "clover",
+    name: "Clover",
+    art: "clover",
+    rarity: "Common",
+    normal: {
+      tab: "Clovers",
+      description: "A small green clover with rounded leaflets and a delicate stem.",
+      appearance: "Three rounded green leaflets grow together, sometimes with a fourth leaf.",
+      uses: ["Flower oil", "Dried flowers", "Pressed plants", "Decorations"],
+      products: ["Clover-infused oil", "Dried clover", "Pressed clover"],
+      abilities: ["Four-leaf clovers are traditionally associated with good luck.", "Can be pressed and preserved."]
+    },
+    magical: {
+      tab: "Magical Clovers",
+      description: "A lucky green clover with glowing edges and golden sparkles.",
+      appearance: "Its rounded leaves have luminous golden outlines and tiny lights.",
+      uses: ["Enchanted flower oil", "Magical dried clover", "Magical keepsakes"],
+      products: ["Enchanted clover oil", "Dried magical clover", "Golden pressed clover"],
+      abilities: ["Produces a little golden sparkle.", "Four-leaf versions glow especially brightly."]
+    },
+    processing: ["flower-oil", "dry"]
+  },
+
+  {
+    id: "poppy",
+    name: "Poppy",
+    art: "poppy",
+    rarity: "Uncommon",
+    normal: {
+      tab: "Poppies",
+      description: "A delicate red flower with papery petals and a dark central disk.",
+      appearance: "Broad, softly wrinkled red petals surround a dark center.",
+      uses: ["Flower oil", "Dried flowers", "Pressed flowers", "Decorations"],
+      products: ["Poppy-infused oil", "Dried poppies", "Pressed poppies"],
+      abilities: ["Known for its delicate petals.", "Has a distinctive seed capsule."]
+    },
+    magical: {
+      tab: "Magical Poppies",
+      description: "A bright red poppy with shimmering ruby petals and a glowing center.",
+      appearance: "Its red petals shine like polished gemstones, with a warm magical light at the center.",
+      uses: ["Enchanted flower oil", "Magical dried flowers", "Magical arrangements"],
+      products: ["Enchanted poppy oil", "Dried magical poppies", "Magical pressed poppies"],
+      abilities: ["Its petals briefly sparkle when moved.", "Leaves tiny red lights behind."]
+    },
+    processing: ["flower-oil", "dry"]
+  },
+
+  // MUSHROOMS
+
+  {
+    id: "fairy-mushroom",
+    name: "Fairy Mushroom",
+    art: "fairy-mushroom",
+    rarity: "Rare",
+    normal: {
+      tab: "Fairy Mushrooms",
+      description: "A tiny pastel woodland mushroom with a rounded spotted cap.",
+      appearance: "A small pale stem supports a rounded cap decorated with little spots.",
+      uses: ["Dried mushrooms", "Roasted mushrooms", "Woodland decorations", "Crafting mixtures"],
+      products: ["Dried fairy mushrooms", "Roasted fairy mushrooms"],
+      abilities: ["Can be preserved through drying.", "Makes charming woodland decorations."]
+    },
+    magical: {
+      tab: "Magical Fairy Mushrooms",
+      description: "A magical spotted mushroom with glowing pastel colors.",
+      appearance: "Its rounded cap has glowing pink, blue, and lavender spots, with a softly shining stem.",
+      uses: ["Magical dried mushrooms", "Magical roasted mushrooms", "Enchanted mixtures"],
+      products: ["Dried magical fairy mushrooms", "Roasted magical fairy mushrooms"],
+      abilities: ["Its spots glow in darkness.", "Produces tiny floating lights."]
+    },
+    processing: ["dry", "roast"]
+  },
+
+  {
+    id: "glow-mushroom",
+    name: "Glow Mushroom",
+    art: "glow-mushroom",
+    rarity: "Rare",
+    normal: {
+      tab: "Glow Mushrooms",
+      description: "A small mushroom with a softly colored blue-purple cap.",
+      appearance: "A smooth rounded cap sits above a short pale stem.",
+      uses: ["Dried mushrooms", "Roasted mushrooms", "Magical decorations", "Crafting mixtures"],
+      products: ["Dried glow mushrooms", "Roasted glow mushrooms"],
+      abilities: ["Can be preserved through drying.", "Has a distinctive blue-purple appearance."]
+    },
+    magical: {
+      tab: "Magical Glow Mushrooms",
+      description: "A mushroom shining with a dreamy blue-purple magical glow.",
+      appearance: "Its cap glows in deep blue and violet, with tiny sparkling spots.",
+      uses: ["Magical dried mushrooms", "Magical roasted mushrooms", "Enchanted mixtures"],
+      products: ["Dried magical glow mushrooms", "Roasted magical glow mushrooms"],
+      abilities: ["Provides a gentle light in dark places.", "Leaves a faint glowing trail."]
+    },
+    processing: ["dry", "roast"]
+  },
+
+  // SEEDS
+
+  {
+    id: "magic-seed",
+    name: "Moonflower Seed",
+    art: "magic-seed",
+    rarity: "Very rare",
+    normal: {
+      tab: "Moonflower Seeds",
+      description: "A small, rounded moonflower seed with a smooth shell and a tiny green sprout.",
+      appearance: "A pale, rounded seed with a slightly flattened shape and a delicate sprout.",
+      uses: ["Dried seeds", "Roasted seeds", "Planting", "Crafting mixtures"],
+      products: ["Dried moonflower seeds", "Roasted moonflower seeds", "Moonflower seedlings"],
+      abilities: ["Can be planted to grow a moonflower.", "Can be preserved as a seed."]
+    },
+    magical: {
+      tab: "Enchanted Moonflower Seeds",
+      description: "A glowing moonflower seed with a golden shell and a tiny sparkling sprout.",
+      appearance: "Its rounded shell shines with golden and violet light. A little glowing sprout emerges from its top.",
+      uses: ["Magical dried seeds", "Magical roasted seeds", "Magical planting", "Enchanted mixtures"],
+      products: ["Dried enchanted moonflower seeds", "Roasted enchanted moonflower seeds", "Enchanted moonflower seedlings"],
+      abilities: ["Can grow into an enchanted moonflower.", "Pulses with a soft golden glow."]
+    },
+    processing: ["dry", "roast", "plant"]
+  }
+
+];
+
+
+// ============================================
+// CRAFTING RULES
+// Maximum of TWO ingredients per mixture.
+// ============================================
+
+window.PLANT_CRAFTING_RULES = {
+
+  maxIngredients: 2,
+
+  // All ten flower designs can become oil or dried flowers.
+  flowers: {
+    processing: ["flower-oil", "dry"],
+    oilRequires: ["fresh-flower", "carrier-oil"]
+  },
+
+  // Both mushroom designs can be dried or roasted.
+  mushrooms: {
+    processing: ["dry", "roast"]
+  },
+
+  // Moonflower seeds can be dried or roasted.
+  seeds: {
+    processing: ["dry", "roast"]
+  },
+
+  // Mixing compatibility.
+  mixing: {
+    allowTwoIngredientsOnly: true,
+
+    compatibleTypes: [
+      "fresh-flower",
+      "flower-oil",
+      "other-oil",
+      "dried-flower",
+      "roasted-flower",
+      "fresh-seed",
+      "dried-seed",
+      "roasted-seed",
+      "fresh-mushroom",
+      "dried-mushroom",
+      "roasted-mushroom"
+    ],
+
+    allowSameIngredientTwice: false,
+
+    requireDiscoveredIngredients: true,
+
+    preserveMagicalVersion: true
+  }
+};
+
+
+// ============================================
+// JOURNAL TAB ACCESS
+// Returns TWO separate tabs per collectible.
+// ============================================
+
+window.getPlantJournalTabs = function(itemId) {
+  const item = window.PLANT_JOURNAL.find(
+    entry => entry.id === itemId
+  );
+
+  if (!item) return [];
+
+  return [
+    {
+      id: item.id + "-normal",
+      version: "normal",
+      name: item.normal.tab,
+      art: item.art,
+      rarity: item.rarity,
+      ...item.normal
+    },
+    {
+      id: item.id + "-magical",
+      version: "magical",
+      name: item.magical.tab,
+      art: item.art,
+      rarity: item.rarity,
+      ...item.magical
+    }
+  ];
+};
+
+```
+
+## **What the journal will show**
+
+For example, tapping Pink Rose opens two separate tabs:
+
+**Pink Rose Journal**
+
+Discovered
+
+NormalMagical
+
+[Peony flower pixel plant rose | Premium Photo Illustration - rawpixel](https://images.openai.com/static-rsc-4/0E_0o3U1VIfGrRVh7SWXFt3CFvx8ZmllOTPyQMjNoj-rd-8i1awptu59XAgMZtatbSwoyaekArpfFaY5b42upcXf-LcVGF66R8cR_A7uP4P54voLpgK42NRhGII76IeN9-2-amEgFyFR_ac2epbTxBPYJRRnDrHF7aIOkjyCL3o?purpose=inline)
+
+**Pink Rose**
+
+A delicate pink rose with soft layered petals and a sweet floral scent.
+
+**Crafting**
+
+- Flower oil
+- Dried flowers
+- Two-ingredient mixtures
+
+**Appearance and abilities**
+
+Soft pink petals, a green stem, and a sweet floral fragrance.
+
+## **One important implementation detail**
+
+The code above creates the journal data and crafting rules. Your existing My Journal page still needs to call `getPlantJournalTabs(itemId)` when an item is clicked and render the two tabs. The crafting interface also needs to read `PLANT_CRAFTING_RULES` to enforce the two-ingredient limit.
+
+Also, the ten flowers, two mushrooms, and one seed are your **13 original designs**. The 26 tabs don't create extra collectibles.
+
+I'd keep this as the foundation before adding the other four categories.

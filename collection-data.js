@@ -19,7 +19,7 @@ window.STICKER_CATEGORIES = [
       { id: "fairy-mushroom", name: "Fairy mushrooms", art: "fairy-mushroom", rarity: "Rare", description: "A tiny mushroom with a pastel spotted cap.", magicalDescription: "A magical mushroom with glowing spots and sparkles." },
       { id: "glow-mushroom", name: "Glow mushrooms", art: "glow-mushroom", rarity: "Rare", description: "A little mushroom with a softly colored cap.", magicalDescription: "A mushroom shining with a dreamy blue-purple glow." },
       { id: "potted-plant", name: "Tiny potted plants", art: "potted-plant", rarity: "Common", description: "A little leafy plant in a cute flowerpot.", magicalDescription: "A glowing potted plant with tiny magical leaves." },
-      { id: "magic-seed", name: "Magical seeds", art: "magic-seed", rarity: "Very rare", description: "A small seed with a little sprout.", magicalDescription: "A sparkling seed with a glowing golden aura." }
+      { id: "magic-seed", name: "Moonflower seeds", art: "magic-seed", rarity: "Very rare", description: "A small moonflower seed with a little sprout.", magicalDescription: "An enchanted moonflower seed with a glowing golden aura." }
     ]
   },
   {

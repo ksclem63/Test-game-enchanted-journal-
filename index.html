@@ -6,7 +6,7 @@
     <title>The Enchanted Journal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@600;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Parisienne&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -138,11 +138,27 @@
             <button class="place-sticker" id="placeSticker" type="button">Add to my journal</button>
           </div>
         </section>
+        <section class="plant-detail-overlay is-hidden" id="plantDetailOverlay" role="dialog" aria-modal="true" aria-labelledby="plantDetailTitle">
+          <div class="plant-detail-note">
+            <button class="plant-detail-dismiss" id="dismissPlantDetail" type="button" aria-label="Close plant details">×</button>
+            <div class="plant-detail-tabs" id="plantDetailTabs" aria-label="Normal or magical journal entry"></div>
+            <div class="plant-detail-art" id="plantDetailArt"></div>
+            <p class="plant-detail-status" id="plantDetailStatus"></p>
+            <h2 id="plantDetailTitle"></h2>
+            <p class="plant-detail-description" id="plantDetailDescription"></p>
+            <div class="plant-detail-columns">
+              <section><h3>Appearance</h3><p id="plantDetailAppearance"></p></section>
+              <section><h3>Uses & abilities</h3><ul id="plantDetailAbilities"></ul></section>
+              <section><h3>Crafting</h3><ul id="plantDetailProducts"></ul></section>
+            </div>
+          </div>
+        </section>
       </section>
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </main>
     <script src="collection-data.js"></script>
+    <script src="plant-journal.js"></script>
     <script src="sticker-art.js"></script>
     <script src="script.js"></script>
   </body>

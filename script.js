@@ -51,6 +51,15 @@ const discoveryTitle = document.getElementById("discoveryTitle");
 const discoveryRarity = document.getElementById("discoveryRarity");
 const discoveryDescription = document.getElementById("discoveryDescription");
 const placeSticker = document.getElementById("placeSticker");
+const plantDetailOverlay = document.getElementById("plantDetailOverlay");
+const plantDetailTabs = document.getElementById("plantDetailTabs");
+const plantDetailArt = document.getElementById("plantDetailArt");
+const plantDetailStatus = document.getElementById("plantDetailStatus");
+const plantDetailTitle = document.getElementById("plantDetailTitle");
+const plantDetailDescription = document.getElementById("plantDetailDescription");
+const plantDetailAppearance = document.getElementById("plantDetailAppearance");
+const plantDetailAbilities = document.getElementById("plantDetailAbilities");
+const plantDetailProducts = document.getElementById("plantDetailProducts");
 
 const coverPixelArt = document.getElementById("coverPixelArt");
 const coverPixelContext = coverPixelArt.getContext("2d");
@@ -198,6 +207,20 @@ function renderCollection() {
     const found = state.discoveredIds.includes(sticker.id);
     const tile = document.createElement("article");
     tile.className = `sticker-tile${found ? " found" : " undiscovered"}${sticker.isMagical ? " magical" : ""}`;
+    const plantEntry = window.PLANT_JOURNAL?.find((entry) => entry.id === sticker.id.replace("-enchanted", ""));
+    if (plantEntry) {
+      tile.tabIndex = 0;
+      tile.setAttribute("role", "button");
+      tile.setAttribute("aria-label", `Open ${sticker.name} journal details`);
+      const openPlantDetails = () => openPlantDetail(plantEntry.id);
+      tile.addEventListener("click", openPlantDetails);
+      tile.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openPlantDetails();
+        }
+      });
+    }
     tile.append(makeArtwork(sticker));
     const name = document.createElement("strong");
     name.textContent = found ? sticker.name : "Undiscovered";
@@ -211,6 +234,52 @@ function renderCollection() {
 function selectCategory(categoryId) {
   selectedCategory = categoryId;
   renderCollection();
+}
+
+function openPlantDetail(itemId) {
+  const tabs = window.getPlantJournalTabs(itemId);
+  if (!tabs.length) return;
+
+  plantDetailTabs.replaceChildren();
+  tabs.forEach((tab) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "plant-detail-tab";
+    button.textContent = tab.version === "magical" ? "Magical" : "Normal";
+    button.addEventListener("click", () => renderPlantDetailTab(tab));
+    plantDetailTabs.append(button);
+  });
+  renderPlantDetailTab(tabs[0]);
+  plantDetailOverlay.classList.remove("is-hidden");
+  document.getElementById("dismissPlantDetail").focus();
+}
+
+function renderPlantDetailTab(tab) {
+  const discoveredId = tab.version === "magical" ? `${tab.id.replace("-magical", "")}-enchanted` : tab.id.replace("-normal", "");
+  const discovered = state.discoveredIds.includes(discoveredId);
+
+  [...plantDetailTabs.children].forEach((button) => {
+    button.classList.toggle("active", button.textContent.toLowerCase() === tab.version);
+  });
+  plantDetailArt.replaceChildren(makeArtwork({ art: tab.art, isMagical: tab.version === "magical" }, "plant-detail-sticker"));
+  plantDetailStatus.textContent = discovered ? "Discovered" : "Undiscovered";
+  plantDetailStatus.className = `plant-detail-status${discovered ? " discovered" : ""}`;
+  plantDetailTitle.textContent = tab.name;
+  plantDetailDescription.textContent = tab.description;
+  plantDetailAppearance.textContent = tab.appearance;
+
+  plantDetailAbilities.replaceChildren();
+  tab.abilities.forEach((ability) => {
+    const li = document.createElement("li");
+    li.textContent = ability;
+    plantDetailAbilities.append(li);
+  });
+  plantDetailProducts.replaceChildren();
+  tab.products.forEach((product) => {
+    const li = document.createElement("li");
+    li.textContent = product;
+    plantDetailProducts.append(li);
+  });
 }
 
 function openCollection(categoryId = "all") {
@@ -312,6 +381,9 @@ document.getElementById("dismissDiscovery").addEventListener("click", () => {
   discoveryOverlay.classList.add("is-hidden");
 });
 placeSticker.addEventListener("click", collectPendingSticker);
+document.getElementById("dismissPlantDetail").addEventListener("click", () => {
+  plantDetailOverlay.classList.add("is-hidden");
+});
 
 document.querySelectorAll(".activity-card").forEach((card) => {
   card.addEventListener("click", () => {
