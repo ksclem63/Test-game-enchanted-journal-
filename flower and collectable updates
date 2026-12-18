@@ -1,0 +1,244 @@
+
+// ==========================================
+// JOURNAL DETAILS: FLOWERS & PLANTS
+// ==========================================
+
+window.JOURNAL_DETAILS = {
+  "pink-rose": {
+    appearance: "A delicate pink rose with layered, rounded petals, a small golden center, a green stem, and two soft leaves.",
+    uses: ["Flower arrangements", "Pressed flowers", "Flower oil", "Dried flowers"],
+    abilities: ["Known for its sweet floral fragrance."],
+    crafting: ["Rose oil", "Dried roses", "Rose potpourri"],
+    magicalAppearance: "The pink petals have golden edges and tiny lights drift around the flower.",
+    magicalAbilities: ["Leaves a gentle sparkling trail.", "Makes nearby flower arrangements shimmer."]
+  },
+
+  "bellflower": {
+    appearance: "A cluster of small violet, bell-shaped flowers hanging from thin green stems.",
+    uses: ["Flower arrangements", "Dried bouquets", "Pressed flowers"],
+    abilities: ["Its hanging blossoms make it a lovely decorative flower."],
+    crafting: ["Dried bellflower bouquet", "Mixed flower potpourri"],
+    magicalAppearance: "The violet bells glow softly and sway even when there is no breeze.",
+    magicalAbilities: ["Makes a tiny chiming sound when touched."]
+  },
+
+  "lavender": {
+    appearance: "Several slender green stems covered in tiny purple flowers, with a soft herbal fragrance.",
+    uses: ["Flower oil", "Dried flowers", "Sachets", "Potpourri"],
+    abilities: ["Has a recognizable herbal scent."],
+    crafting: ["Lavender oil", "Dried lavender", "Lavender sachet", "Lavender potpourri"],
+    magicalAppearance: "Purple blossoms shimmer with tiny floating specks of light.",
+    magicalAbilities: ["Leaves a gentle purple sparkle when gathered."]
+  },
+
+  "daisy": {
+    appearance: "A bright yellow center surrounded by a circle of delicate white petals and a slender green stem.",
+    uses: ["Flower arrangements", "Pressed flowers", "Dried bouquets"],
+    abilities: ["A cheerful decorative flower."],
+    crafting: ["Dried daisy bouquet", "Pressed daisies"],
+    magicalAppearance: "Its yellow center glows like a little sun.",
+    magicalAbilities: ["Produces a tiny golden shimmer."]
+  },
+
+  "tulip": {
+    appearance: "A smooth cup-shaped flower with overlapping petals, a straight green stem, and two pointed leaves.",
+    uses: ["Flower arrangements", "Pressed flowers", "Dried decorations"],
+    abilities: ["Available in many flower colors."],
+    crafting: ["Dried tulips", "Pressed tulips"],
+    magicalAppearance: "The petals have a soft pearly shine.",
+    magicalAbilities: ["Changes its glow slightly with the seasons."]
+  },
+
+  "forget-me-not": {
+    appearance: "A cluster of tiny blue flowers, each with five rounded petals and a small yellow-white center.",
+    uses: ["Flower arrangements", "Pressed flowers", "Dried bouquets"],
+    abilities: ["A delicate flower often associated with remembrance."],
+    crafting: ["Pressed forget-me-nots", "Dried flower arrangements"],
+    magicalAppearance: "Each little blue flower has a glowing center.",
+    magicalAbilities: ["Leaves tiny blue lights where it is placed."]
+  },
+
+  "bluebell": {
+    appearance: "A collection of drooping blue, bell-shaped flowers growing along slender curved stems.",
+    uses: ["Flower arrangements", "Dried bouquets", "Pressed flowers"],
+    abilities: ["A recognizable woodland flower."],
+    crafting: ["Dried bluebells", "Woodland flower potpourri"],
+    magicalAppearance: "The blue petals shimmer with a cool, moonlike glow.",
+    magicalAbilities: ["Makes a soft bell-like sound when moved."]
+  },
+
+  "sunflower": {
+    appearance: "A large golden-yellow flower with a dark central disk, surrounded by broad green leaves.",
+    uses: ["Decorations", "Flower arrangements", "Sunflower oil"],
+    abilities: ["Produces edible seeds in real life."],
+    crafting: ["Sunflower oil", "Dried sunflower heads"],
+    magicalAppearance: "The golden petals glow brightly like sunlight.",
+    magicalAbilities: ["Gives off a warm golden glow."]
+  },
+
+  "clover": {
+    appearance: "A small green plant with three rounded leaflets, occasionally growing a fourth leaf.",
+    uses: ["Pressed plants", "Decorations", "Nature collections"],
+    abilities: ["Four-leaf clovers are traditionally associated with good luck."],
+    crafting: ["Pressed clover", "Dried clover"],
+    magicalAppearance: "Its leaves have glowing golden outlines.",
+    magicalAbilities: ["Creates a little lucky sparkle when discovered."]
+  },
+
+  "poppy": {
+    appearance: "A delicate red flower with broad, papery petals and a dark central disk.",
+    uses: ["Flower arrangements", "Pressed flowers", "Decorations"],
+    abilities: ["Known for its delicate petals and distinctive seed capsule."],
+    crafting: ["Pressed poppies", "Dried poppy arrangements"],
+    magicalAppearance: "Its red petals shimmer with a deep ruby glow.",
+    magicalAbilities: ["Its petals briefly sparkle when falling."]
+  },
+
+  "fairy-mushroom": {
+    appearance: "A tiny woodland mushroom with a rounded pastel cap, little spots, and a short pale stem.",
+    uses: ["Decorations", "Woodland displays", "Nature collections"],
+    abilities: ["A collectible fantasy mushroom."],
+    crafting: ["Woodland decorations"],
+    magicalAppearance: "Its spots glow in different pastel colors.",
+    magicalAbilities: ["Produces tiny floating lights."]
+  },
+
+  "glow-mushroom": {
+    appearance: "A small mushroom with a rounded blue-purple cap and a short, delicate stem.",
+    uses: ["Decorations", "Magical displays"],
+    abilities: ["A fantasy mushroom that produces its own light."],
+    crafting: ["Glowing woodland decorations"],
+    magicalAppearance: "The entire cap glows with a dreamy blue-purple light.",
+    magicalAbilities: ["Provides a soft light in dark places."]
+  },
+
+  "potted-plant": {
+    appearance: "A little leafy green plant growing in a small decorative flowerpot.",
+    uses: ["Home decorations", "Garden displays"],
+    abilities: ["Can be displayed around a home or greenhouse."],
+    crafting: ["Decorative plant displays"],
+    magicalAppearance: "Its leaves shimmer and tiny glowing buds appear.",
+    magicalAbilities: ["Grows tiny magical leaves."]
+  },
+
+  "magic-seed": {
+    appearance: "A small rounded seed with a delicate sprout emerging from its shell.",
+    uses: ["Planting", "Growing magical plants"],
+    abilities: ["Can grow into a mysterious magical plant."],
+    crafting: ["Magical seedlings"],
+    magicalAppearance: "The seed shines with a golden aura and a tiny glowing sprout.",
+    magicalAbilities: ["Can grow into a special magical plant."]
+  }
+};
+
+
+// ==========================================
+// FLOWER CRAFTING RECIPES
+// Every recipe uses TWO ingredients maximum.
+// ==========================================
+
+window.FLOWER_RECIPES = [
+  {
+    id: "rose-oil",
+    name: "Rose Oil",
+    ingredients: ["pink-rose", "carrier-oil"],
+    result: "rose-oil",
+    type: "oil",
+    description: "A fragrant oil infused with the scent of fresh roses."
+  },
+  {
+    id: "lavender-oil",
+    name: "Lavender Oil",
+    ingredients: ["lavender", "carrier-oil"],
+    result: "lavender-oil",
+    type: "oil",
+    description: "A fragrant herbal oil made with lavender."
+  },
+  {
+    id: "sunflower-oil",
+    name: "Sunflower Oil",
+    ingredients: ["sunflower", "oil-press"],
+    result: "sunflower-oil",
+    type: "oil",
+    description: "A golden plant oil produced from sunflower seeds."
+  },
+  {
+    id: "rose-potpourri",
+    name: "Rose Potpourri",
+    ingredients: ["pink-rose", "lavender"],
+    result: "rose-potpourri",
+    type: "dried-mixture",
+    description: "A fragrant mixture of dried rose petals and lavender."
+  },
+  {
+    id: "woodland-potpourri",
+    name: "Woodland Potpourri",
+    ingredients: ["bellflower", "bluebell"],
+    result: "woodland-potpourri",
+    type: "dried-mixture",
+    description: "A decorative mixture of dried woodland flowers."
+  },
+  {
+    id: "summer-flower-potpourri",
+    name: "Summer Flower Potpourri",
+    ingredients: ["daisy", "tulip"],
+    result: "summer-flower-potpourri",
+    type: "dried-mixture",
+    description: "A colorful mixture of dried summer flowers."
+  }
+];
+
+
+// ==========================================
+// DRIED FLOWER RECIPES
+// One flower produces one dried flower.
+// ==========================================
+
+window.DRIED_FLOWER_RECIPES = [
+  { ingredient: "pink-rose", result: "dried-rose", name: "Dried Rose" },
+  { ingredient: "bellflower", result: "dried-bellflower", name: "Dried Bellflower" },
+  { ingredient: "lavender", result: "dried-lavender", name: "Dried Lavender" },
+  { ingredient: "daisy", result: "dried-daisy", name: "Dried Daisy" },
+  { ingredient: "tulip", result: "dried-tulip", name: "Dried Tulip" },
+  { ingredient: "forget-me-not", result: "dried-forget-me-not", name: "Dried Forget-me-not" },
+  { ingredient: "bluebell", result: "dried-bluebell", name: "Dried Bluebell" },
+  { ingredient: "sunflower", result: "dried-sunflower", name: "Dried Sunflower" },
+  { ingredient: "clover", result: "dried-clover", name: "Dried Clover" },
+  { ingredient: "poppy", result: "dried-poppy", name: "Dried Poppy" }
+];
+Flower crafting
+
+
+Fresh flower
+
+Pink Rose
+
+
+
+Oil
+
+Pink Rose + Carrier Oil
+
+
+
+Dried flower
+
+Pink Rose
+
+
+
+Potpourri
+
+Pink Rose + Lavender
+
+
+
+3. The journal pop-up
+The next part is connecting these descriptions to your actual My Journal page. When someone clicks an item, the pop-up should show:
+- Its normal or magical picture.
+- Its full description.
+- Appearance and special appearance.
+- Uses and abilities.
+- Crafting recipes, with ingredient pictures.
+- Whether a recipe has been discovered.
+One little rule: I haven't added chamomile, jasmine, or other flowers that aren't in your original list. We'll only make recipes from things you actually collect.
