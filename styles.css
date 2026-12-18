@@ -625,9 +625,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sticker-tile small { font-size: 13px; }
 .sticker-tile.undiscovered { background: rgba(222, 209, 195, .54); border-style: dashed; }
 .sticker-tile.undiscovered .sticker-art { filter: grayscale(1); opacity: .3; }
-.sticker-tile.enchanted { box-shadow: inset 0 0 16px rgba(183, 142, 214, .42); }
+.sticker-tile.magical { box-shadow: inset 0 0 16px rgba(183, 142, 214, .42); }
 
 .sticker-art {
+  position: relative;
   display: inline-grid;
   width: 86px;
   height: 86px;
@@ -635,10 +636,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
   flex: 0 0 auto;
   filter: drop-shadow(0 3px 2px rgba(92, 63, 83, .14));
 }
-.sticker-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.sticker-art canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
 .discovery-sticker { width: 140px; height: 140px; margin: 3px auto 8px; }
 .discovery-sticker .sticker-art { width: 100%; height: 100%; }
-.discovery-sticker.enchanted { filter: drop-shadow(0 0 12px rgba(181, 133, 216, .8)); }
+.sticker-art.magical { filter: drop-shadow(0 0 7px rgba(181, 133, 216, .65)); }
+.sticker-art.magical::before,
+.sticker-art.magical::after {
+  position: absolute;
+  z-index: 1;
+  color: #e4b85d;
+  text-shadow: 0 0 7px #fff3bd;
+  animation: stickerTwinkle 1.8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.sticker-art.magical::before { content: "✧"; left: 3%; bottom: 12%; font-size: 19px; }
+.sticker-art.magical::after { content: "✦"; right: 2%; top: 8%; font-size: 16px; animation-delay: .6s; }
+.discovery-sticker.magical { filter: drop-shadow(0 0 12px rgba(181, 133, 216, .8)); }
+@keyframes stickerTwinkle { from { opacity: .5; transform: scale(.8) rotate(-8deg); } to { opacity: 1; transform: scale(1.2) rotate(8deg); } }
 
 .discovery-overlay {
   position: fixed;

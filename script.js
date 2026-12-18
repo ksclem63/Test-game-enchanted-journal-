@@ -13,15 +13,17 @@ const stickers = categories.flatMap((category) =>
   category.items.flatMap((item) => {
     const rarityIndex = rarityOrder.indexOf(item.rarity);
     return [
-      { ...item, categoryId: category.id, categoryName: category.name, id: item.id },
+      { ...item, categoryId: category.id, categoryName: category.name, id: item.id, isMagical: false },
       {
         ...item,
         id: `${item.id}-enchanted`,
-        name: `Enchanted ${item.name}`,
+        name: `Magical ${item.name}`,
+        description: item.magicalDescription,
         categoryId: category.id,
         categoryName: category.name,
         rarity: rarityOrder[Math.min(rarityIndex + 1, rarityOrder.length - 1)],
-        enchanted: true
+        isMagical: true,
+        magical: true
       }
     ];
   })
@@ -105,15 +107,13 @@ function saveProgress() {
 }
 
 function makeArtwork(item, extraClass = "") {
+  const isMagical = Boolean(item.isMagical ?? item.magical);
   const wrapper = document.createElement("span");
-  wrapper.className = `sticker-art ${extraClass}`.trim();
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 100 100");
-  svg.setAttribute("aria-hidden", "true");
-  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-  use.setAttribute("href", `assets/stickers.svg#${item.art}`);
-  svg.append(use);
-  wrapper.append(svg);
+  wrapper.className = `sticker-art${isMagical ? " magical" : ""} ${extraClass}`.trim();
+  const picture = window.StickerArt.draw(item.art, isMagical);
+  if (!picture) throw new Error(`Missing sticker artwork: ${item.art}`);
+  picture.setAttribute("aria-hidden", "true");
+  wrapper.append(picture);
   return wrapper;
 }
 
@@ -192,12 +192,12 @@ function renderCollection() {
   for (const sticker of availableStickers) {
     const found = state.discoveredIds.includes(sticker.id);
     const tile = document.createElement("article");
-    tile.className = `sticker-tile${found ? " found" : " undiscovered"}${sticker.enchanted ? " enchanted" : ""}`;
+    tile.className = `sticker-tile${found ? " found" : " undiscovered"}${sticker.isMagical ? " magical" : ""}`;
     tile.append(makeArtwork(sticker));
     const name = document.createElement("strong");
     name.textContent = found ? sticker.name : "Undiscovered";
     const detail = document.createElement("small");
-    detail.textContent = found ? `${sticker.rarity}${sticker.enchanted ? " · Enchanted" : ""}` : "Keep exploring";
+    detail.textContent = found ? `${sticker.rarity} · ${sticker.isMagical ? "Magical" : "Normal"}` : "Keep exploring";
     tile.append(name, detail);
     stickerGrid.append(tile);
   }
@@ -225,8 +225,8 @@ function displayPendingSticker() {
   if (!sticker) return;
 
   discoveryArt.replaceChildren(makeArtwork(sticker));
-  discoveryArt.className = `sticker-art discovery-sticker${sticker.enchanted ? " enchanted" : ""}`;
-  discoveryEyebrow.textContent = sticker.enchanted ? "A magical find!" : "A new find!";
+  discoveryArt.className = `sticker-art discovery-sticker${sticker.isMagical ? " magical" : ""}`;
+  discoveryEyebrow.textContent = sticker.isMagical ? "A magical find!" : "A new find!";
   discoveryTitle.textContent = sticker.name;
   discoveryRarity.textContent = sticker.rarity;
   discoveryRarity.className = `discovery-rarity rarity-${sticker.rarity.toLowerCase().replaceAll(" ", "-")}`;
