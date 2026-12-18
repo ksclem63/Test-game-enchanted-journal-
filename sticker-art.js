@@ -121,6 +121,127 @@ window.StickerArt = (() => {
     rect(ctx, x, y, size, size, color);
   }
 
+  function polishSprite(ctx) {
+    const source = ctx.getImageData(0, 0, 64, 64);
+    const sourcePixels = source.data;
+    const polished = ctx.createImageData(64, 64);
+    const result = polished.data;
+    const hasPixel = (x, y) => x >= 0 && x < 64 && y >= 0 && y < 64
+      && sourcePixels[(y * 64 + x) * 4 + 3] > 0;
+
+    for (let y = 0; y < 64; y++) {
+      for (let x = 0; x < 64; x++) {
+        const index = (y * 64 + x) * 4;
+        if (hasPixel(x, y)) {
+          const shadowX = x + 1;
+          const shadowY = y + 2;
+          const shadowIndex = (shadowY * 64 + shadowX) * 4;
+          if (shadowX < 64 && shadowY < 64 && !hasPixel(shadowX, shadowY)) {
+            result[shadowIndex] = 56;
+            result[shadowIndex + 1] = 38;
+            result[shadowIndex + 2] = 79;
+            result[shadowIndex + 3] = 90;
+          }
+          continue;
+        }
+
+        let touchesSprite = false;
+        let topOrLeftEdge = false;
+        for (let offsetY = -1; offsetY <= 1; offsetY++) {
+          for (let offsetX = -1; offsetX <= 1; offsetX++) {
+            if (!offsetX && !offsetY) continue;
+            if (!hasPixel(x + offsetX, y + offsetY)) continue;
+            touchesSprite = true;
+            if (offsetY === 1 || offsetX === 1) topOrLeftEdge = true;
+          }
+        }
+
+        if (touchesSprite) {
+          result[index] = topOrLeftEdge ? 185 : 73;
+          result[index + 1] = topOrLeftEdge ? 166 : 55;
+          result[index + 2] = topOrLeftEdge ? 221 : 91;
+          result[index + 3] = 255;
+        }
+      }
+    }
+
+    for (let y = 0; y < 64; y++) {
+      for (let x = 0; x < 64; x++) {
+        const index = (y * 64 + x) * 4;
+        if (!sourcePixels[index + 3]) continue;
+
+        const hasUpperEdge = !hasPixel(x, y - 1);
+        const hasLeftEdge = !hasPixel(x - 1, y);
+        const brightness = sourcePixels[index] + sourcePixels[index + 1] + sourcePixels[index + 2];
+        const highlight = brightness > 235 && (hasUpperEdge || hasLeftEdge) ? 0.14 : 0;
+        result[index] = Math.min(255, sourcePixels[index] + (255 - sourcePixels[index]) * highlight);
+        result[index + 1] = Math.min(255, sourcePixels[index + 1] + (247 - sourcePixels[index + 1]) * highlight);
+        result[index + 2] = Math.min(255, sourcePixels[index + 2] + (255 - sourcePixels[index + 2]) * highlight);
+        result[index + 3] = sourcePixels[index + 3];
+        result[index] = result[index] * .94 + 188 * .06;
+        result[index + 1] = result[index + 1] * .94 + 165 * .06;
+        result[index + 2] = result[index + 2] * .94 + 232 * .06;
+      }
+    }
+
+    ctx.putImageData(polished, 0, 0);
+  }
+
+  function drawPixelSparkle(ctx, x, y, color, size = 2) {
+    const arm = Math.max(1, Math.floor(size));
+    const center = arm * 2;
+    const inset = Math.floor((center - arm) / 2);
+    rect(ctx, x + inset, y - arm, arm, arm, color);
+    rect(ctx, x - arm, y + inset, arm, arm, color);
+    rect(ctx, x, y, center, center, color);
+    rect(ctx, x + center, y + inset, arm, arm, color);
+    rect(ctx, x + inset, y + center, arm, arm, color);
+    pixel(ctx, x + inset, y + inset, "#fff7ff", Math.max(1, arm - 1));
+  }
+
+  function drawCoverArt() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 128;
+    canvas.height = 136;
+    const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+
+    const twilight = "#8060b5";
+    const lilac = "#bda5e8";
+    const pink = "#ff9ed2";
+    const silver = "#d9d5ed";
+    const blue = "#a9c9f5";
+    const pearl = "#fff7ff";
+
+    blocks(ctx, twilight, [[5, 0, 2, 19], [7, 19, 2, 14], [5, 33, 2, 16], [7, 49, 2, 18], [5, 67, 2, 20], [7, 87, 2, 17], [5, 104, 2, 18], [119, 0, 2, 19], [117, 19, 2, 14], [119, 33, 2, 16], [117, 49, 2, 18], [119, 67, 2, 20], [117, 87, 2, 17], [119, 104, 2, 18]]);
+    blocks(ctx, lilac, [[2, 9, 4, 2], [8, 24, 4, 2], [2, 43, 4, 2], [8, 60, 4, 2], [2, 78, 4, 2], [8, 98, 4, 2], [2, 113, 4, 2], [118, 9, 4, 2], [116, 24, 4, 2], [118, 43, 4, 2], [116, 60, 4, 2], [118, 78, 4, 2], [116, 98, 4, 2], [118, 113, 4, 2]]);
+    blocks(ctx, pink, [[9, 22, 3, 3], [4, 41, 3, 3], [9, 58, 3, 3], [4, 77, 3, 3], [9, 96, 3, 3], [116, 22, 3, 3], [121, 41, 3, 3], [116, 58, 3, 3], [121, 77, 3, 3], [116, 96, 3, 3]]);
+
+    blocks(ctx, blue, [[102, 14, 4, 4], [98, 18, 4, 4], [98, 22, 4, 4], [102, 26, 4, 4], [106, 28, 4, 4], [110, 26, 4, 4], [112, 22, 3, 4]]);
+    blocks(ctx, twilight, [[106, 18, 4, 4], [106, 22, 4, 4], [110, 20, 3, 4]]);
+    drawPixelSparkle(ctx, 92, 12, pearl, 2);
+    drawPixelSparkle(ctx, 112, 38, silver, 2);
+    drawPixelSparkle(ctx, 22, 35, blue, 2);
+    drawPixelSparkle(ctx, 106, 48, pearl, 2);
+
+    blocks(ctx, silver, [[16, 44, 2, 3], [18, 42, 3, 2], [108, 44, 2, 3], [105, 42, 3, 2], [16, 91, 2, 3], [18, 94, 3, 2], [108, 91, 2, 3], [105, 94, 3, 2]]);
+    blocks(ctx, pink, [[19, 45, 2, 2], [106, 45, 2, 2], [19, 91, 2, 2], [106, 91, 2, 2]]);
+
+    blocks(ctx, pearl, [[14, 6, 3, 2], [18, 10, 3, 2], [22, 14, 3, 2], [26, 18, 3, 2], [30, 22, 3, 2]]);
+    blocks(ctx, silver, [[11, 7, 2, 2], [15, 11, 2, 2], [19, 15, 2, 2], [23, 19, 2, 2]]);
+
+    blocks(ctx, pink, [[13, 123, 13, 3], [15, 120, 9, 3], [17, 118, 5, 2], [60, 126, 11, 3], [62, 123, 7, 3], [64, 121, 4, 2], [103, 123, 13, 3], [105, 120, 9, 3], [107, 118, 5, 2]]);
+    blocks(ctx, pearl, [[17, 126, 6, 8], [63, 129, 5, 7], [107, 126, 6, 8]]);
+    blocks(ctx, twilight, [[16, 122, 2, 3], [20, 121, 2, 2], [64, 124, 2, 2], [108, 122, 2, 3], [112, 121, 2, 2]]);
+    blocks(ctx, silver, [[18, 125, 2, 2], [66, 127, 2, 2], [109, 125, 2, 2]]);
+
+    blocks(ctx, lilac, [[62, 104, 4, 10], [58, 114, 4, 7], [66, 114, 4, 7], [62, 121, 4, 4]]);
+    blocks(ctx, blue, [[63, 106, 2, 7], [59, 116, 2, 4], [67, 116, 2, 4]]);
+    blocks(ctx, silver, [[63, 103, 2, 3], [61, 110, 2, 5], [65, 110, 2, 5]]);
+
+    return canvas;
+  }
+
   function drawFlower(ctx, type, color, leaf) {
     const centers = {
       rose: [[32, 24], [24, 28], [40, 28], [32, 32]],
@@ -458,11 +579,15 @@ window.StickerArt = (() => {
         blocks(ctx, "#f4e5ca", [[27, 32, 13, 23], [23, 49, 21, 6]]);
         blocks(ctx, color, [[14, 27, 11, 7], [19, 20, 27, 9], [25, 15, 17, 8], [31, 12, 8, 6], [10, 30, 6, 5], [48, 27, 7, 5]]);
         blocks(ctx, "#fff6df", [[21, 24, 5, 5], [35, 20, 5, 5], [44, 28, 4, 4]]);
+        blocks(ctx, "#d889b8", [[15, 32, 12, 2], [25, 34, 18, 2], [43, 31, 10, 2]]);
+        blocks(ctx, "#fff7ff", [[21, 19, 4, 2], [31, 14, 4, 2], [40, 22, 3, 2]]);
         break;
       case "glow-mushroom":
         blocks(ctx, "#e5d8bd", [[28, 35, 11, 20], [24, 50, 20, 5]]);
         blocks(ctx, color, [[17, 30, 8, 7], [22, 24, 25, 9], [28, 18, 14, 8], [33, 14, 5, 6], [12, 32, 6, 4], [49, 29, 6, 5]]);
         blocks(ctx, "#d9f3ff", [[24, 27, 4, 4], [37, 22, 4, 4], [44, 30, 4, 4], [32, 37, 4, 4]]);
+        blocks(ctx, "#8060b5", [[18, 34, 9, 2], [27, 32, 18, 2], [44, 33, 9, 2]]);
+        blocks(ctx, "#fff7ff", [[25, 25, 3, 2], [37, 20, 3, 2], [34, 38, 2, 2]]);
         break;
       case "potted-plant":
         blocks(ctx, leaf, [[30, 24, 4, 21], [17, 24, 14, 5], [33, 18, 14, 5], [20, 15, 10, 5], [36, 11, 10, 5]]);
@@ -665,12 +790,16 @@ window.StickerArt = (() => {
       case "crystal":
         blocks(ctx, color, [[26, 10, 12, 42], [14, 27, 13, 26], [37, 22, 14, 31]]);
         blocks(ctx, detail, [[30, 15, 4, 31], [18, 32, 4, 16], [41, 27, 4, 20], [25, 52, 26, 5]]);
-        blocks(ctx, "#f6eaff", [[32, 13, 3, 15], [20, 30, 3, 8], [44, 25, 3, 9]]);
+        blocks(ctx, "#8060b5", [[35, 13, 3, 34], [22, 34, 3, 16], [46, 28, 3, 20], [28, 51, 22, 3]]);
+        blocks(ctx, "#a9c9f5", [[27, 15, 3, 17], [15, 30, 3, 11], [38, 25, 3, 12]]);
+        blocks(ctx, "#fff7ff", [[28, 12, 2, 9], [16, 29, 2, 6], [39, 24, 2, 7], [32, 16, 2, 5]]);
         break;
       case "gemstone":
         blocks(ctx, color, [[20, 18, 24, 8], [14, 26, 36, 17], [20, 43, 24, 8], [26, 51, 12, 5]]);
         blocks(ctx, detail, [[23, 22, 18, 4], [19, 29, 8, 11], [32, 29, 12, 11], [24, 42, 16, 6]]);
-        rect(ctx, 27, 25, 5, 4, "#f9f0e2");
+        blocks(ctx, "#8060b5", [[40, 29, 7, 11], [34, 42, 9, 5], [26, 47, 12, 3]]);
+        blocks(ctx, "#a9c9f5", [[20, 29, 5, 8], [27, 23, 10, 2]]);
+        blocks(ctx, "#fff7ff", [[24, 24, 5, 2], [21, 30, 2, 5]]);
         break;
       case "pearl":
         blocks(ctx, "#d5c6bb", [[17, 38, 14, 14], [29, 25, 15, 15], [39, 39, 14, 14], [24, 47, 13, 12]]);
@@ -926,8 +1055,8 @@ window.StickerArt = (() => {
     };
 
     (accents[id] || []).forEach(([x, y], index) => {
-      const shade = index % 2 ? "#fff3c4" : "#f6e5ff";
-      blocks(ctx, shade, [[x + 2, y, 2, 6], [x, y + 2, 6, 2], [x + 2, y + 2, 2, 2]]);
+        const shade = index % 3 === 0 ? "#fff7ff" : index % 3 === 1 ? "#d9d5ed" : "#a9c9f5";
+        drawPixelSparkle(ctx, Math.min(56, x), Math.min(56, y), shade, 2);
     });
   }
 
@@ -961,14 +1090,14 @@ window.StickerArt = (() => {
       throw new Error(`Missing artwork category for ${artId}`);
     }
 
+    polishSprite(ctx);
+
     if (magical) {
-      ctx.globalAlpha = 0.9;
-      pixel(ctx, 9, 12, "#fff3b0", 4);
-      pixel(ctx, 50, 11, "#fff3b0", 4);
-      pixel(ctx, 47, 47, "#fff3b0", 4);
-      pixel(ctx, 12, 48, "#fff3b0", 3);
-      pixel(ctx, 32, 5, "#fff3b0", 3);
-      ctx.globalAlpha = 1;
+      drawPixelSparkle(ctx, 9, 12, "#fff7ff", 2);
+      drawPixelSparkle(ctx, 50, 11, "#d9d5ed", 2);
+      drawPixelSparkle(ctx, 47, 47, "#a9c9f5", 2);
+      drawPixelSparkle(ctx, 12, 48, "#d9d5ed", 2);
+      drawPixelSparkle(ctx, 32, 5, "#fff7ff", 2);
       drawMagicalAccents(ctx, artId);
     }
 
@@ -984,6 +1113,7 @@ window.StickerArt = (() => {
 
   return {
     draw: drawSticker,
+    drawCover: drawCoverArt,
     has: (id) => Boolean(drawings[id]),
     ids: () => Object.keys(drawings)
   };

@@ -233,6 +233,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cap-b { right: 5%; transform: scale(.95); }
 .cap-c { left: 38%; bottom: 4px; transform: scale(.72); }
 .cover-badge { position: absolute; right: 7%; top: 42%; width: 54px; height: 54px; border-radius: 50%; background: #d6ab67; border: 6px solid #71506e; box-shadow: inset 0 0 0 5px #f1dab0; z-index: 6; }
+.cover-pixel-art {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
 
 .cover-note {
   position: absolute;

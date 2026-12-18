@@ -52,6 +52,11 @@ const discoveryRarity = document.getElementById("discoveryRarity");
 const discoveryDescription = document.getElementById("discoveryDescription");
 const placeSticker = document.getElementById("placeSticker");
 
+const coverPixelArt = document.getElementById("coverPixelArt");
+const coverPixelContext = coverPixelArt.getContext("2d");
+coverPixelContext.imageSmoothingEnabled = false;
+coverPixelContext.drawImage(window.StickerArt.drawCover(), 0, 0);
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
