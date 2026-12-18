@@ -280,6 +280,22 @@ function renderPlantDetailTab(tab) {
     li.textContent = product;
     plantDetailProducts.append(li);
   });
+
+  const journalEntry = window.PLANT_JOURNAL?.find((entry) => entry.id === tab.id.replace(/-(?:normal|magical)$/u, ""));
+  if (journalEntry?.processing?.length) {
+    const processingNames = {
+      "flower-oil": "Flower oil",
+      dry: "Dry",
+      mix: "Mix",
+      roast: "Roast",
+      plant: "Plant"
+    };
+    journalEntry.processing.forEach((processing) => {
+      const li = document.createElement("li");
+      li.textContent = processingNames[processing] ?? processing;
+      plantDetailProducts.append(li);
+    });
+  }
 }
 
 function openCollection(categoryId = "all") {
