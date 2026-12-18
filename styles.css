@@ -1129,3 +1129,12 @@ body { background: var(--midnight-plum); }
   filter: brightness(1.08);
   box-shadow: inset 0 2px 0 rgba(255, 247, 255, .9), 0 4px 0 #8060b5, 0 8px 14px rgba(56, 38, 79, .24);
 }
+
+.cover-ribbon,
+.cover-ornament,
+.moon,
+.stars,
+.crystal,
+.cover-mushrooms {
+  visibility: hidden;
+}
