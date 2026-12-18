@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Enchanted Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@600;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="cover-screen" id="coverScreen" aria-label="Journal cover">
+        <div class="cover-forest" aria-hidden="true">
+          <span class="vine vine-left"></span>
+          <span class="vine vine-right"></span>
+          <span class="hanging-flowers flowers-left"></span>
+          <span class="hanging-flowers flowers-right"></span>
+          <span class="mushroom mushroom-a"></span>
+          <span class="mushroom mushroom-b"></span>
+          <span class="mushroom mushroom-c"></span>
+          <span class="tiny-fairy fairy-a">✦</span>
+          <span class="tiny-fairy fairy-b">✦</span>
+        </div>
+
+        <div class="cover-wrap">
+          <article class="book-cover">
+            <div class="cover-ribbon">
+              <span class="ribbon-loop ribbon-left"></span>
+              <span class="ribbon-loop ribbon-right"></span>
+              <span class="ribbon-knot"></span>
+            </div>
+            <div class="cover-ornament cover-ornament-top">✦ · · ✦</div>
+            <div class="moon">☾</div>
+            <div class="stars">✦　　·　✦　　·</div>
+            <div class="title-card">
+              <div class="title-rule"></div>
+              <p>The</p>
+              <h1>Enchanted<br />Journal</h1>
+              <div class="title-subtitle">Discover  ♡  Collect  ♡  Grow</div>
+              <div class="title-rule bottom"></div>
+            </div>
+            <div class="crystal">◇</div>
+            <div class="cover-mushrooms">
+              <span class="red-cap cap-a"></span>
+              <span class="red-cap cap-b"></span>
+              <span class="red-cap cap-c"></span>
+            </div>
+            <div class="cover-badge"></div>
+          </article>
+
+          <aside class="cover-note">
+            <div class="note-ornament top">✿　 ·　 ✿</div>
+            <p>A little journal<br />for big adventures...</p>
+            <div class="heart">♡</div>
+          </aside>
+
+          <button class="open-button" id="openJournal" type="button">
+            <span class="open-icon">▣</span>
+            Open Journal
+          </button>
+        </div>
+      </section>
+
+      <section class="journal-screen is-hidden" id="journalScreen" aria-label="Open journal">
+        <div class="journal">
+          <button class="close-button" id="closeJournal" type="button" aria-label="Close journal">×</button>
+          <article class="page left-page">
+            <div class="page-vine vine-a">❧</div>
+            <header class="welcome">
+              <h2>Welcome, Little Explorer! <span>✦</span></h2>
+              <p>What would you like to do today? ♡</p>
+            </header>
+            <nav class="activity-grid" aria-label="Journal sections">
+              <button class="activity-card" data-action="explore">
+                <span class="activity-icon compass">✧</span>
+                <span><strong>Explore</strong><small>Find new treasures!</small></span>
+              </button>
+              <button class="activity-card" data-action="collection">
+                <span class="activity-icon book-icon">▣</span>
+                <span><strong>My Journal</strong><small>View your collection!</small></span>
+              </button>
+              <button class="activity-card" data-action="plants">
+                <span class="activity-icon sprout">♧</span>
+                <span><strong>My Garden</strong><small>Plant &amp; grow!</small></span>
+              </button>
+              <button class="activity-card" data-action="critters">
+                <span class="activity-icon butterfly">ʚɞ</span>
+                <span><strong>Critter Collection</strong><small>Discover woodland friends!</small></span>
+              </button>
+              <button class="activity-card" data-action="treasures">
+                <span class="activity-icon crystal">◇</span>
+                <span><strong>Treasures</strong><small>Collect special items!</small></span>
+              </button>
+              <button class="activity-card" data-action="daily">
+                <span class="activity-icon calendar">▦</span>
+                <span><strong>Daily Discoveries</strong><small>See what's new!</small></span>
+              </button>
+            </nav>
+          </article>
+
+          <article class="page right-page">
+            <div class="page-vine vine-b">❧</div>
+            <button class="ribbon-tab" type="button">Your Journal</button>
+            <section class="progress-section">
+              <h3><span>♡</span> Collection Progress <span>♡</span></h3>
+              <div class="collection-row" id="progressSummary"></div>
+            </section>
+            <section class="discoveries">
+              <h3><span>♡</span> Recent Discovery <span>♡</span></h3>
+              <div class="discovery-grid" id="recentDiscoveries"></div>
+            </section>
+          </article>
+        </div>
+        <section class="journal collection-view is-hidden" id="collectionView" aria-label="Sticker collection">
+          <button class="close-button collection-back" id="backToHome" type="button" aria-label="Back to journal">←</button>
+          <article class="page collection-page">
+            <header class="collection-header">
+              <button class="page-back" id="collectionBack" type="button">‹ Journal</button>
+              <h2 id="collectionTitle">My Sticker Journal</h2>
+              <p id="collectionDescription">Every discovery has a page of its own.</p>
+            </header>
+            <nav class="category-tabs" id="categoryTabs" aria-label="Sticker categories"></nav>
+            <p class="collection-count" id="collectionCount"></p>
+            <div class="sticker-grid" id="stickerGrid" aria-live="polite"></div>
+          </article>
+        </section>
+        <section class="discovery-overlay is-hidden" id="discoveryOverlay" role="dialog" aria-modal="true" aria-labelledby="discoveryTitle">
+          <div class="discovery-note">
+            <button class="discovery-dismiss" id="dismissDiscovery" type="button" aria-label="Close discovery">×</button>
+            <p class="discovery-eyebrow" id="discoveryEyebrow">A new find!</p>
+            <div class="sticker-art discovery-sticker" id="discoveryArt"></div>
+            <h2 id="discoveryTitle"></h2>
+            <p class="discovery-rarity" id="discoveryRarity"></p>
+            <p id="discoveryDescription"></p>
+            <button class="place-sticker" id="placeSticker" type="button">Add to my journal</button>
+          </div>
+        </section>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <script src="collection-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
